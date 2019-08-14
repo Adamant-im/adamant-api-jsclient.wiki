@@ -5,13 +5,8 @@ ADAMANT JavaScript library API is convenient way to interact with ADAMANT blockc
 
 ADAMANT JS API has internal Health Check for ADAMANT nodes. This system ping all nodes in the list using `status` endpoint, and connect to node with actual height.
 
-ADAMANT JS API takes 
+ADAMANT JS API does also encryption and decryption work for transactions and messages, generates crypto addresses and keys for current ADM account.
 
 * [[API Specification]]
-* [[Transactions Query Language]]
-* [[Transactions Types]]
-* [[Messages Types]]
-* [[Encrypting and Decrypting Messages]]
-* [[Working with Contact List]]
-* [[Storing Data in KVS]]
 
+For Transactions Query Language, Transactions Types, Messages Types, Working with Contact List and Storing Data in KVS see [ADAMANT node Direct API Specification](https://github.com/Adamant-im/adamant/wiki/).

@@ -1,0 +1,1 @@
+метод https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/eth.js

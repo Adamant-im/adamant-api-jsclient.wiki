@@ -8,6 +8,6 @@ ADAMANT JS API has internal Health Check for ADAMANT nodes. This system ping all
 ADAMANT JS API does also encryption and decryption work for transactions and messages, generates crypto addresses and keys for current ADM account.
 
 * [[API Specification]]
-* [[Generating addresses & keys for In-Wallet cryptocurrencies]]
+* [Generating addresses & keys for In-Wallet cryptocurrencies](https://github.com/Adamant-im/adamant-api-jsclient/wiki/Generating-addresses-&-keys-for-In-Wallet-cryptocurrencies)
 
 For Transactions Query Language, Transactions Types, Messages Types, Working with Contact List and Storing Data in KVS see [ADAMANT node Direct API Specification](https://github.com/Adamant-im/adamant/wiki/).

@@ -6,42 +6,41 @@
 
 To collect information from ADAMANT blockchain you need to use `get.js` module.
 
-### Mode: sync
+### Mode: synchronous
 
 ### Module format
 
-`api.get(type, input)`
+`api.get(type, input)`:
 
-`type` — 
-`input` —
+* `type` — consists of endpoint or full url
+* `input` — consists of [filters and options](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language) (if available for endpont)
 
 Type variants:
 
 | Type | Url | returned_field |
 | ------------- | ------------- |------------- |
 | [`account`][account] | `/api/accounts?address=` | - |
-| [`full_account`][full_account] | `https://explorer.adamant.im/api/getAccount?address=` | - |
-| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - |
+| `full_account` | `https://explorer.adamant.im/api/getAccount?address=` | - |
 | [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
 | [`block`][block] | `/api/blocks/get?id=` | - |
 | [`blocks`][blocks] | `/api/blocks` | `blocks` |
 | [`state`][state] | `/api/states/get?id=` | - |
 | [`delegate`][delegate] | `/api/delegates/get?username=` | `delegate` |
 | [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` | accounts |
+| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - | 
 | [`transaction`][transaction] | `/api/transactions/get?id=` | - |
 | [`transactions`][transactions] | `/api/transactions?` | - |
-| [`uri`][uri] | `/api/` | - |
+| `uri` | `/api/` | - |
 
-		default:
-			log.error(`ADM api Not implemented yet`);
-			return false;
+### Error response: false
 
-примеры:
-		const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;
+### Log info: `ADM api Not implemented yet`
 
-		const txTrx = (await api.get(`transactions`, `fromHeight=` + (Store.lastHeight - 5) + `&and:recipientId=` + Store.user.ADM.address + `&and:type=0`)).transactions;
+### Code examples:
 
-const lastBlock = (await api.get(`uri`, `blocks`)).blocks[0];
+1. ``const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;``
+2. ``const txTrx = (await api.get(`transactions`, `fromHeight=` + (Store.lastHeight - 5) + `&and:recipientId=` + Store.user.ADM.address + `&and:type=0`)).transactions;``
+3. ``const lastBlock = (await api.get(`uri`, `blocks`)).blocks[0];``
 
 
 
@@ -116,3 +115,12 @@ const chat = tx.asset.chat;
 	}
 
 [account]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Account-Information-from-Address]
+[account_delegates]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Vote-Data-for-Account]
+[block]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Block-by-Id]
+[blocks]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Blocks]
+[state]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States]
+[delegate]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Search-for-Delegates]
+[delegate_voters]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Voters]
+[delegate_forged]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Forged-Amount-by-Account]
+[transaction]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Transaction-by-Id]
+[transactions]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions]

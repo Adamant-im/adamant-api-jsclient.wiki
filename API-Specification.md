@@ -19,17 +19,17 @@ Type variants:
 
 | Type | Url | returned_field |
 | ------------- | ------------- |------------- |
-| [`account`][account] | `/api/accounts?address=` | - |
+| [account][account] | `/api/accounts?address=` | - |
 | `full_account` | `https://explorer.adamant.im/api/getAccount?address=` | - |
-| [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
-| [`block`][block] | `/api/blocks/get?id=` | - |
-| [`blocks`][blocks] | `/api/blocks` | `blocks` |
-| [`state`][state] | `/api/states/get?id=` | - |
-| [`delegate`][delegate] | `/api/delegates/get?username=` | `delegate` |
-| [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` | accounts |
-| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - | 
-| [`transaction`][transaction] | `/api/transactions/get?id=` | - |
-| [`transactions`][transactions] | `/api/transactions?` | - |
+| [account_delegates][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
+| [block][block] | `/api/blocks/get?id=` | - |
+| [blocks][blocks] | `/api/blocks` | `blocks` |
+| [state][state] | `/api/states/get?id=` | - |
+| [delegate][delegate] | `/api/delegates/get?username=` | `delegate` |
+| [delegate_voters][delegate_voters] | `/api/delegates/voters?publicKey=` | accounts |
+| [delegate_forged][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - | 
+| [transaction][transaction] | `/api/transactions/get?id=` | - |
+| [transactions][transactions] | `/api/transactions?` | - |
 | `uri` | `/api/` | - |
 
 ### Error response: false

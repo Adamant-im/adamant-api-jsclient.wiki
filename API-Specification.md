@@ -114,13 +114,13 @@ const chat = tx.asset.chat;
 		msg = api.decodeMsg(chat.message, tx.senderPublicKey, config.passPhrase, chat.own_message).trim();
 	}
 
-[account]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Account-Information-from-Address]
-[account_delegates]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Vote-Data-for-Account]
-[block]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Block-by-Id]
-[blocks]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Blocks]
-[state]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States]
-[delegate]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Search-for-Delegates]
-[delegate_voters]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Voters]
-[delegate_forged]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Forged-Amount-by-Account]
-[transaction]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Transaction-by-Id]
-[transactions]:[https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions]
+[account]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Account-Information-from-Address
+[account_delegates]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Vote-Data-for-Account
+[block]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Block-by-Id
+[blocks]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Blocks
+[state]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States
+[delegate]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Search-for-Delegates
+[delegate_voters]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Voters
+[delegate_forged]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Forged-Amount-by-Account
+[transaction]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Transaction-by-Id
+[transactions]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions

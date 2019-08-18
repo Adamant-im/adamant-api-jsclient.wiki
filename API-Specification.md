@@ -19,7 +19,7 @@ Type variants:
 
 | Type | Url | returned_field |
 | ------------- | ------------- |------------- |
-| [account][account] | `/api/accounts?address=` | - |
+| [`account`][account] | `/api/accounts?address=` | - |
 | `full_account` | `https://explorer.adamant.im/api/getAccount?address=` | - |
 | [account_delegates][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
 | [block][block] | `/api/blocks/get?id=` | - |

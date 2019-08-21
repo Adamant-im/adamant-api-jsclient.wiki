@@ -1,10 +1,6 @@
-Нужно описать
+## Get information by synchronous request
 
-метод https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/get.js
-
-## Get information
-
-To collect information from ADAMANT blockchain you need to use `get.js` module.
+To collect information from ADAMANT blockchain you need to use [`get.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/get.js) module.
 
 ### Mode: synchronous
 
@@ -21,20 +17,21 @@ Type variants:
 | ------------- | ------------- |------------- |
 | [`account`][account] | `/api/accounts?address=` | - |
 | `full_account` | `https://explorer.adamant.im/api/getAccount?address=` | - |
-| [account_delegates][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
-| [block][block] | `/api/blocks/get?id=` | - |
-| [blocks][blocks] | `/api/blocks` | `blocks` |
-| [state][state] | `/api/states/get?id=` | - |
-| [delegate][delegate] | `/api/delegates/get?username=` | `delegate` |
-| [delegate_voters][delegate_voters] | `/api/delegates/voters?publicKey=` | accounts |
-| [delegate_forged][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - | 
-| [transaction][transaction] | `/api/transactions/get?id=` | - |
-| [transactions][transactions] | `/api/transactions?` | - |
+| [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
+| [`block`][block] | `/api/blocks/get?id=` | - |
+| [`blocks`][blocks] | `/api/blocks` | `blocks` |
+| [`state`][state] | `/api/states/get?id=` | - |
+| [`delegate`][delegate] | `/api/delegates/get?username=` | `delegate` |
+| [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` | accounts |
+| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | - | 
+| [`transaction`][transaction] | `/api/transactions/get?id=` | - |
+| [`transactions`][transactions] | `/api/transactions?` | - |
 | `uri` | `/api/` | - |
 
-### Error response: false
-
-### Log info: `ADM api Not implemented yet`
+### Error:
+ 
+* Response: `false`
+* Log info: `ADM api Not implemented yet`
 
 ### Code examples:
 
@@ -43,16 +40,29 @@ Type variants:
 3. ``const lastBlock = (await api.get(`uri`, `blocks`)).blocks[0];``
 
 
+## Get information by asynchronous request
 
+To get information from ADAMANT blockchain without maintaining the connection you need to use [`syncGet.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/syncGet.js) module.
 
-метод https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/syncGet.js
-выполняет асинхронно http-запрос
+### Mode: asynchronous
 
-примеры 
+### Module format
 
-const data = await api.syncGet(config.infoservice + `/get`, true);
+`api.syncGet(uri, isUrl, isNoJson)`:
 
-const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);
+* `uri` — 
+* `isUrl` — 
+* `isNoJson` — 
+
+### Error:
+ 
+* Response: `false`
+* Log info: `ADM api Not implemented yet`
+
+### Code examples:
+
+1. ``const data = await api.syncGet(config.infoservice + `/get`, true);``
+2. ``const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);``
 
 
 

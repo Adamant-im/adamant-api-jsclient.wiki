@@ -1,7 +1,7 @@
-## [Get synch information](#Get-information-by-synchronous-request)
-## [Get asynch information](#Get-information-by-asynchronous-request)
-## [Send information](#Send-information)
-## [Decode information](#Decode-information)
+* [Get synch information](#Get-information-by-synchronous-request)
+* [Get asynch information](#Get-information-by-asynchronous-request)
+* [Send information](#Send-information)
+* [Decode information](#Decode-information)
 
 
 ## Get information by synchronous request

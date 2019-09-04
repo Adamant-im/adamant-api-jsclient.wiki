@@ -19,25 +19,20 @@ To collect information from ADAMANT blockchain you need to use [`get.js`](https:
 
 Type variants:
 
-| Type | Url | returned_field or array |
-| ------------- | ------------- |------------- |
-| [`account`][account] | `/api/accounts?address=` | array |
-| `full_account` | `https://explorer.adamant.im/api/getAccount?address=` | array |
-| [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` | `delegates` |
-| [`block`][block] | `/api/blocks/get?id=` | array |
-| [`blocks`][blocks] | `/api/blocks` | `blocks` |
-| [`state`][state] | `/api/states/get?id=` | array |
-| [`delegate`][delegate] | `/api/delegates/get?username=` | `delegate` |
-| [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` | `accounts` |
-| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` | array | 
-| [`transaction`][transaction] | `/api/transactions/get?id=` | array |
-| [`transactions`][transactions] | `/api/transactions?` | array |
-| `uri` | `/api/` | - |
+| Type | Url | Response type| Response |
+| ------------- | ------------- |------------- |------------- |
+| [`account`][account] | `/api/accounts?address=` + `[input]` | list | List\ of accounts filtered by `input` |
+| [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` + `[input]` | field | Named `delegates` list of delegates account votes for  |
+| [`block`][block] | `/api/blocks/get?id=` + `[input]` | list | Full information of block with id = `input` |
+| [`blocks`][blocks] | `/api/blocks` + `[input]` | field | Named `blocks` list of blocks filtered by `input` |
+| !!!!! [`state`][state] | `/api/states/get?id=` + `[input]` | list | List of transacions `type = 9` with asset type `state` |
+| [`delegate`][delegate] | `/api/delegates/get?username=` + `[input]` | field | Named `delegate` block information of delegate with username = `[input]` |
+| [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` + `[input]` | field ! Named `accounts` list of voters of delegate with publicKey = `[input]` |
+| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` + `[input]` | string | Forging activity of delegate with publicKey = `[input]` |
+|!!!!! [`transaction`][transaction] | `/api/transactions/get?id=` + `[input]` | !!!!! list | Transaction with id = `[input]` |
+| [`transactions`][transactions] | `/api/transactions?` + `[input]` | list | List of transactions filtered by `input` |
+| `uri` | `/api/` + `[input]`| - |
 
-### Error case:
- 
-* Response: `false`
-* Log info: `ADM api Not implemented yet`
 
 ### Code examples:
 
@@ -77,17 +72,13 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 
 `api.send(passPhrase, address, payload, type = 'tokens', isEncode, amount_comment)`:
 
-* `passPhrase` — 
-* `address` — 
-* `payload` — 
-* `type = 'tokens'` — 
+* `passPhrase` — sender's passPhrase
+* `address` — resipient's ADAMANT address
+* `payload` — sending value 
+* `type` — type of `payload`: `tokens` (default) or `message`
 * `isEncode` — 
 * `amount_comment` — 
 
-### Error case:
- 
-* Response: `false`
-* Log info: ``' Send ' + type + ': ' + e``
 
 ### Code examples:
 
@@ -96,8 +87,8 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 			value: outAmount,
 			comment: `Hey, you are lucky! Waiting for new bets!` // if ADM
 		});
-		log.info(`Reward payment result: ${JSON.stringify(result, 0, 2)}.`);``
-2. ``const {
+		log.info(`Reward payment result: ${JSON.stringify(result, 0, 2)}.`);
+    const {
 				address,
 				value,
 				comment

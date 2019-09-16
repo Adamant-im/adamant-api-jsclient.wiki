@@ -77,7 +77,7 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 * `payload` — sending value 
 * `type` — type of `payload`: `tokens` (default) or `message`
 * `isEncode` — 
-* `amount_comment` — 
+* `amount_comment` — ввввв
 
 
 ### Code examples:

@@ -51,7 +51,7 @@ To get information from ADAMANT blockchain without maintaining the connection yo
 
 `api.syncGet(uri, isUrl, isNoJson)`:
 
-* `uri` — еееееееееееееееееееееее
+* `uri` — igkugkughkuhkh
 * `isUrl` — 
 * `isNoJson` — 
 

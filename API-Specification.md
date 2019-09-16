@@ -51,7 +51,7 @@ To get information from ADAMANT blockchain without maintaining the connection yo
 
 `api.syncGet(uri, isUrl, isNoJson)`:
 
-* `uri` — 
+* `uri` — еееееееееееееееееееееее
 * `isUrl` — 
 * `isNoJson` — 
 
@@ -132,7 +132,7 @@ To decode information from ADAMANT blockchain transaction you can to use [`decod
 
 `api.decodeMsg(msg, senderPublicKey, passPhrase, nonce)`:
 
-* `msg` — Message
+* `msg` — Message 222
 * `senderPublicKey` — 
 * `passPhrase` — 
 * `nonce` — 

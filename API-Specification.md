@@ -51,9 +51,9 @@ To get information from ADAMANT blockchain without maintaining the connection yo
 
 `api.syncGet(uri, isUrl, isNoJson)`:
 
-* `uri` — igkugkughkuhkh
-* `isUrl` — 
-* `isNoJson` — 
+* `uri` — endpoint or full url; mandatory
+* `isUrl` — boolen (true/false (default)); optional. In fales case you will get `url` as: `currentNode` + `uri`; At true case url = `uri`
+* `isNoJson` — boolen (true/false (default)); optional. In true case JSON body would be parsed 
 
 
 ### Code examples:
@@ -72,12 +72,12 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 
 `api.send(passPhrase, address, payload, type = 'tokens', isEncode, amount_comment)`:
 
-* `passPhrase` — sender's passPhrase
-* `address` — resipient's ADAMANT address
-* `payload` — sending value 
-* `type` — type of `payload`: `tokens` (default) or `message`
-* `isEncode` — 
-* `amount_comment` — ввввв
+* `passPhrase` — sender's passPhrase; mandatory
+* `address` — resipient's ADAMANT address; mandatory
+* `payload` — sending value; optional 
+* `type` — type of `payload`: `tokens` (default) or `message`; optional
+* `isEncode` — mark that payment is encoded; optional
+* `amount_comment` — comment of payment; optional
 
 
 ### Code examples:
@@ -111,7 +111,7 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 				hash: res.transactionId
 			};``
 
-3. ``sendAdmMsg(address, msg, type = `message`) {
+2. ``sendAdmMsg(address, msg, type = `message`) {
 		if (msg && !config.isDev || true) {
 			try {
 				let msg_markdown = msg.replace(/[^\*]\*[^\*]/g, `**`);
@@ -124,7 +124,7 @@ To send information to ADAMANT blockchain you need to use [`send.js`](https://gi
 
 ## Decode information
 
-To decode information from ADAMANT blockchain transaction you can to use [`decodeMsg.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/decodeMsg.js) module.
+To decode information from ADAMANT blockchain transaction you can use [`decodeMsg.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/decodeMsg.js) module. Reed more about Encrypting and Decrypting Messages at [this page](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)
 
 ### Mode: synchronous
 
@@ -132,10 +132,10 @@ To decode information from ADAMANT blockchain transaction you can to use [`decod
 
 `api.decodeMsg(msg, senderPublicKey, passPhrase, nonce)`:
 
-* `msg` — Message 222
-* `senderPublicKey` — 
-* `passPhrase` — 
-* `nonce` — 
+* `msg` — message you need to decrypt; mandatory, 
+* `senderPublicKey` — senders' pablic key; mandatory
+* `passPhrase` — private recipint's passphrase; mandatory
+* `nonce` — nonce
 
 ### Code examples:
 

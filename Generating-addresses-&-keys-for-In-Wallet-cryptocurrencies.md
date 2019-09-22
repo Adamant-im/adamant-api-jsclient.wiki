@@ -26,6 +26,7 @@ func generatePrivateKeyFor(passphrase: String) -> String? {
         return privateKeyData?.toHexString()
     }
     ```
+
 2. 
 ``` 
 if (!address && passphrase) {

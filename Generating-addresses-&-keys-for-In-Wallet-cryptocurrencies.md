@@ -13,8 +13,7 @@ ADAMANT's blockchain gives you an opportunity [to work with wallets of other cry
 
 
 1. 
-```
-func generatePrivateKeyFor(passphrase: String) -> String? {
+``func generatePrivateKeyFor(passphrase: String) -> String? {
         guard AdamantUtilities.validateAdamantPassphrase(passphrase: passphrase) else {
             return nil
         }
@@ -25,13 +24,11 @@ func generatePrivateKeyFor(passphrase: String) -> String? {
         }
         return privateKeyData?.toHexString()
     }
-    ```
+``
 
-2. 
-``` 
-if (!address && passphrase) {
+2. `` if (!address && passphrase) {
           const account = utils.getAccountFromPassphrase(passphrase)
           context.commit('account', account)
           onInit(context)
         }
-```
+``

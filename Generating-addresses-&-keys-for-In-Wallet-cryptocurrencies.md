@@ -12,7 +12,8 @@ ADAMANT's blockchain gives you an opportunity [to work with wallets of other cry
    * `privateKey` — encripted private key to access Ethirium wallet
 
 
-1. ```
+1. 
+```
 func generatePrivateKeyFor(passphrase: String) -> String? {
         guard AdamantUtilities.validateAdamantPassphrase(passphrase: passphrase) else {
             return nil

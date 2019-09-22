@@ -132,8 +132,8 @@ To decode information from ADAMANT blockchain transaction you can use [`decodeMs
 
 `api.decodeMsg(msg, senderPublicKey, passPhrase, nonce)`:
 
-* `msg` — message you need to decrypt; mandatory, 
-* `senderPublicKey` — senders' pablic key; mandatory
+* `msg` — message you need to decrypt; mandatory 
+* `senderPublicKey` — senders' public key; mandatory
 * `passPhrase` — private recipint's passphrase; mandatory
 * `nonce` — nonce
 

@@ -14,23 +14,3 @@ ADAMANT's blockchain gives you an opportunity [to work with wallets of other cry
 
 ### Code examples:
 
-1. 
-``func generatePrivateKeyFor(passphrase: String) -> String? {
-        guard AdamantUtilities.validateAdamantPassphrase(passphrase: passphrase) else {
-            return nil
-        }
-        guard let keystore = try? BIP32Keystore(mnemonics: passphrase, password: EthWalletService.walletPassword, mnemonicsPassword: "", language: .english, prefixPath: EthWalletService.walletPath),
-            let account = keystore?.addresses?.first,
-            let privateKeyData = try? keystore?.UNSAFE_getPrivateKeyData(password: EthWalletService.walletPassword, account: account) else {
-            return nil
-        }
-        return privateKeyData?.toHexString()
-    }
-``
-
-2. `` if (!address && passphrase) {
-          const account = utils.getAccountFromPassphrase(passphrase)
-          context.commit('account', account)
-          onInit(context)
-        }
-``

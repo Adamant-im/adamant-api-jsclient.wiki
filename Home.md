@@ -10,6 +10,7 @@ ADAMANT JS API does also encryption and decryption work for transactions and mes
 * [[Library Initialization]]
 * [[API Specification]]
 * [[Working with ADM key pairs]]
+* [[Forming and signing transactions]]
 * [Generating addresses & keys for In-Wallet cryptocurrencies](https://github.com/Adamant-im/adamant-api-jsclient/wiki/Generating-addresses-&-keys-for-In-Wallet-cryptocurrencies)
 
 For Transactions Query Language, Transactions Types, Messages Types, Working with Contact List and Storing Data in KVS see [ADAMANT node Direct API Specification](https://github.com/Adamant-im/adamant/wiki/).

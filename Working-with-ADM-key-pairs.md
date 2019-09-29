@@ -70,3 +70,9 @@ Parameters:
 * `publicKey` — account's publicKey
 
 Returns: ADAMANT address, `String`
+
+Example:
+
+``` js
+const address = keys.createAddressFromPublicKey(keysPair.publicKey);
+```

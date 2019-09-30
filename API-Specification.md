@@ -116,27 +116,27 @@ sendAdmMsg(address, msg, type = `message`) {
 }
 ```
 
-## Decode information
+## decodeMsg(msg, senderPublicKey, passPhrase, nonce)
 
-To decode information from ADAMANT blockchain transaction you can use [`decodeMsg.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/decodeMsg.js) module. Reed more about Encrypting and Decrypting Messages at [this page](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)
+[Decrypts](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) a message.
 
-### Mode: synchronous
+Parameters:
 
-### Module format
-
-`api.decodeMsg(msg, senderPublicKey, passPhrase, nonce)`:
-
-* `msg` — message you need to decrypt; mandatory 
-* `senderPublicKey` — senders' public key; mandatory
-* `passPhrase` — private recipint's passphrase; mandatory
+* `msg` — message to decrypt
+* `senderPublicKey` — sender's public key
+* `passPhrase` — recepient's 12 words Mnemonic ADM passPhrase
 * `nonce` — nonce
 
-### Code examples:
+Returns decrypted message.
 
-1. ``const chat = tx.asset.chat;
-	if (chat){
-		msg = api.decodeMsg(chat.message, tx.senderPublicKey, config.passPhrase, chat.own_message).trim();
-	}``
+Example:
+
+``` js
+const chat = tx.asset.chat;
+if (chat) {
+	msg = api.decodeMsg(chat.message, tx.senderPublicKey, config.passPhrase, chat.own_message).trim();
+}
+```
 
 
 [account]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Account-Information-from-Address

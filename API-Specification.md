@@ -1,23 +1,22 @@
+The library allows to send and retrieve transactions/messages, get other blockchain data, and decode messages.
+
 * [Get synch information](#Get-information-by-synchronous-request)
 * [Get asynch information](#Get-information-by-asynchronous-request)
 * [Send information](#Send-information)
 * [Decode information](#Decode-information)
 
 
-## Get information by synchronous request
+## Sync get(type, input)
 
-To collect information from ADAMANT blockchain you need to use [`get.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/get.js) module.
+Performs sync request to ADAMANT blockchain [endpoins](https://github.com/Adamant-im/adamant/wiki/API-Specification).
 
-### Mode: synchronous
+Parameters:
 
-### Module format
+* `type` — endpoint name
+* `input` — [filters and options](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language) for request
 
-`api.get(type, input)`:
 
-* `type` — consists of endpoint or full url
-* `input` — consists of [filters and options](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language) (if available for endpont)
-
-Type variants:
+Supported endpoints (`type` values):
 
 | Type | Url | Response type| Response |
 | ------------- | ------------- |------------- |------------- |
@@ -33,13 +32,15 @@ Type variants:
 | [`transactions`][transactions] | `/api/transactions?` + `[input]` | list | List of transactions filtered by `input` |
 | `uri` | `/api/` + `[input]`| - |
 
+Examples:
 
-### Code examples:
+``const txTrx = (await api.get(`transactions`, `fromHeight=` + (Store.lastHeight - 5) + `&and:recipientId=` + Store.user.ADM.address + `&and:type=0`)).transactions;``
 
-1. ``const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;``
-2. ``const txTrx = (await api.get(`transactions`, `fromHeight=` + (Store.lastHeight - 5) + `&and:recipientId=` + Store.user.ADM.address + `&and:type=0`)).transactions;``
-3. ``const lastBlock = (await api.get(`uri`, `blocks`)).blocks[0];``
+Any other ADAMANT endpoint can be requested — set `type` to `uri` and `input` to [full endpoint with parameters](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language).
 
+Example:
+
+``const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;``
 
 ## Get information by asynchronous request
 

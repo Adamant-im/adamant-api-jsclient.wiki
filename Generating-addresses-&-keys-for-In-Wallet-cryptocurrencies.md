@@ -1,20 +1,27 @@
+ADAMANT offers an opportunity [to store and send in-Chat other cryptocurrencies](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS), Ethereum for example. Their addresses and private keys are binded to account's ADM key pair. The library has modules to get coin's key pairs.
 
-# Working with ADM 
+See also: [Working with ADM key pairs](https://github.com/Adamant-im/adamant-api-jsclient/wiki/Working-with-ADM-key-pairs).
 
+# Generating ETH key pair
 
-ADAMANT's blockchain gives you an opportunity [to work with wallets of other cryptocurrencies](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS), Etherium for example. To start you have to generate with help of [`eth.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/eth.js) pair `key`:`value`, where 
+Refer to `eth` module of the library.
 
-* `key` — address of Ethirium wallet
-* `value` —  private key to access Ethirium wallet
+## keys(passPhrase)
 
-### Data format
+Generates Ether address and private keys with provided passPhrase of ADM account.
 
-`input data`: passPhrase of user's ADAMANT wallet
+Parameters:
 
-`output data`: 
-   * `account` —  address of Ethirium wallet
-   * `privateKey` — encripted private key to access Ethirium wallet
+* `passPhrase` — 12 words Mnemonic ADM passPhrase to generate Ether's key pair, `String`
 
+Returns:
 
-### Code examples:
+* `address` — Ether address, binded to ADM account of provided passPhrase
+* `privateKey` — Ether account's privateKey
+
+Example:
+
+``` js
+const ethKeys = api.eth.keys(config.passPhrase);
+```
 

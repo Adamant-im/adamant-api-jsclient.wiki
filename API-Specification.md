@@ -2,9 +2,8 @@ The library allows to send and retrieve transactions/messages, get other blockch
 
 * [get(type, input)](#gettype-input)
 * [syncGet(uri, isUrl, isNoJson)](#syncgeturi-isurl-isnojson)
-* [Send information](#Send-information)
-* [Decode information](#Decode-information)
-
+* [send(passPhrase, address, payload, type, isEncode, amount_comment)](#sendpassphrase-address-payload-type-isencode-amount_comment)
+* [decodeMsg(msg, senderPublicKey, passPhrase, nonce)](#decodemsgmsg-senderpublickey-passphrase-nonce)
 
 ## get(type, input)
 

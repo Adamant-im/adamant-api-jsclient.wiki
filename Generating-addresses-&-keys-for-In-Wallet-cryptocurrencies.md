@@ -22,6 +22,6 @@ Returns:
 Example:
 
 ``` js
-const ethKeys = api.eth.keys(config.passPhrase);
+const ethPrivateKey = api.eth.keys(config.passPhrase).privateKey;
 ```
 

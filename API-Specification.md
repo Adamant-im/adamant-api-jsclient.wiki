@@ -1,7 +1,7 @@
 The library allows to send and retrieve transactions/messages, get other blockchain data, and decode messages.
 
-* [get(type, input)](#Get-information-by-synchronous-request)
-* [syncGet(uri, isUrl, isNoJson)](#Get-information-by-asynchronous-request)
+* [get(type, input)](#gettype-input)
+* [syncGet(uri, isUrl, isNoJson)](#syncgeturi-isurl-isnojson)
 * [Send information](#Send-information)
 * [Decode information](#Decode-information)
 
@@ -50,7 +50,7 @@ Parameters:
 * `isUrl` — specify if `uri` is a custom URL. Default is `false` and `uri` refers to endpoint name.
 * `isNoJson` — set to `true` to get full response body. Default is `false` and JSON object returned.
 
-Returns results of a request — JSON object or full response body.
+Returns results of a request — JSON object or full response body depending on `isNoJson` parameter.
 
 Examples:
 
@@ -58,66 +58,63 @@ Examples:
 
 ``const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);``
 
+## send(passPhrase, address, payload, type, isEncode, amount_comment)
 
-## Send information
+Creates Token Transfer or Chat transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types).
 
-To send information to ADAMANT blockchain you need to use [`send.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/send.js) module.
+Parameters:
 
-### Mode: synchronous
+* `passPhrase` — sender's passPhrase. Mandatory.
+* `address` — recepient's ADM address. Mandatory.
+* `payload` — amount to send for Token Transfer or message contents for Chat transaction. Amount is in ADM tokens. Message will be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages). Mandatory.
+* `type` — type of `payload`: `tokens` (default) for Token Transfer or `message` / `rich` / `signal` for Chat transaction. Optional.
+* `isEncode` — set to `true` in case you don't need to broadcast a formed transaction — function will return transaction object. Default is `false` and transaction will be broadcasted and its results are returned.
+* `amount_comment` — amount of ADM tokens to send with message. For Chat transactions only. Optional.
 
-### Module format
+Returns results of proccessing a transaction or formed transaction object depending on `isEncode` parameter.
 
-`api.send(passPhrase, address, payload, type = 'tokens', isEncode, amount_comment)`:
+Examples:
 
-* `passPhrase` — sender's passPhrase; mandatory
-* `address` — resipient's ADAMANT address; mandatory
-* `payload` — sending value; optional 
-* `type` — type of `payload`: `tokens` (default) or `message`; optional
-* `isEncode` — mark that payment is encoded; optional
-* `amount_comment` — comment of payment; optional
+``` js
 
+let address = senderKvsOutAddress;
+let value = outAmount;
+let comment = '';
 
-### Code examples:
+if (add_comment) {
+	comment = `Hey, you are lucky! Waiting for new bets!`;
+}
 
-1. ``const result = await $u[outCurrency].send({
-			address: senderKvsOutAddress,
-			value: outAmount,
-			comment: `Hey, you are lucky! Waiting for new bets!` // if ADM
-		});
-		log.info(`Reward payment result: ${JSON.stringify(result, 0, 2)}.`);
-    const {
-				address,
-				value,
-				comment
-			} = params;
-			console.log(`Send ${value} ADM to ${address} with comment:`, comment);
-			let res;
-			if (comment){
-				res = api.send(User.passPhrase, address, comment, `message`, null, value);
-			} else {
-				res = api.send(User.passPhrase, address, value, null, comment);
-			}
-			console.log(`Send result:`, res);
-			if (!res) {
-				return {
-					success: false
-				};
-			}
-			return {
-				success: res.success,
-				hash: res.transactionId
-			};``
+let res;
+if (comment){
+	res = api.send(User.passPhrase, address, comment, `message`, null, value);
+} else {
+	res = api.send(User.passPhrase, address, value);
+}
 
-2. ``sendAdmMsg(address, msg, type = `message`) {
-		if (msg && !config.isDev || true) {
-			try {
-				let msg_markdown = msg.replace(/[^\*]\*[^\*]/g, `**`);
-				return api.send(config.passPhrase, address, msg_markdown, type).success || false;
-			} catch (e) {
-				return false;
-			}
-		}
-	},``
+console.log(`Send results: `, res);
+
+if (!res) {
+	return {
+		success: false
+	};
+}
+return {
+	success: res.success,
+	hash: res.transactionId
+};
+```
+
+``` js
+sendAdmMsg(address, msg, type = `message`) {
+	try {
+		let msg_markdown = msg.replace(/[^\*]\*[^\*]/g, `**`);
+		return api.send(config.passPhrase, address, msg_markdown, type).success || false;
+	} catch (e) {
+		return false;
+	}
+}
+```
 
 ## Decode information
 

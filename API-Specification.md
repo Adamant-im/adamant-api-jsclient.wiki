@@ -1,14 +1,14 @@
 The library allows to send and retrieve transactions/messages, get other blockchain data, and decode messages.
 
-* [Get synch information](#Get-information-by-synchronous-request)
-* [Get asynch information](#Get-information-by-asynchronous-request)
+* [get(type, input)](#Get-information-by-synchronous-request)
+* [syncGet(uri, isUrl, isNoJson)](#Get-information-by-asynchronous-request)
 * [Send information](#Send-information)
 * [Decode information](#Decode-information)
 
 
-## Sync get(type, input)
+## get(type, input)
 
-Performs sync request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+Performs request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
 
 Parameters:
 
@@ -40,25 +40,23 @@ Example:
 
 ``const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;``
 
-## Get information by asynchronous request
+## syncGet(uri, isUrl, isNoJson)
 
-To get information from ADAMANT blockchain without maintaining the connection you need to use [`syncGet.js`](https://github.com/Adamant-im/adamant-api-jsclient/blob/master/groups/syncGet.js) module.
+Performs request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification) or custom URL using Promise.
 
-### Mode: asynchronous
+Parameters:
 
-### Module format
+* `uri` — endpoint name or full custom url
+* `isUrl` — specify if `uri` is a custom URL. Default is `false` and `uri` refers to endpoint name.
+* `isNoJson` — set to `true` to get full response body. Default is `false` and JSON object returned.
 
-`api.syncGet(uri, isUrl, isNoJson)`:
+Returns results of a request — JSON object or full response body.
 
-* `uri` — endpoint or full url; mandatory
-* `isUrl` — boolen (true/false (default)); optional. In fales case you will get `url` as: `currentNode` + `uri`; At true case url = `uri`
-* `isNoJson` — boolen (true/false (default)); optional. In true case JSON body would be parsed 
+Examples:
 
+``const data = await api.syncGet(config.infoservice + `/get`, true);``
 
-### Code examples:
-
-1. ``const data = await api.syncGet(config.infoservice + `/get`, true);``
-2. ``const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);``
+``const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);``
 
 
 ## Send information

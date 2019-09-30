@@ -8,29 +8,27 @@ The library allows to send and retrieve transactions/messages, get other blockch
 
 ## Sync get(type, input)
 
-Performs sync request to ADAMANT blockchain [endpoins](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+Performs sync request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
 
 Parameters:
 
 * `type` — endpoint name
-* `input` — [filters and options](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language) for request
+* `input` — [filters and options][filters] for request
 
+Supported endpoints (values of `type` parameters):
 
-Supported endpoints (`type` values):
-
-| Type | Url | Response type| Response |
+| `type` | API Request | `input` | Result |
 | ------------- | ------------- |------------- |------------- |
-| [`account`][account] | `/api/accounts?address=` + `[input]` | list | List\ of accounts filtered by `input` |
-| [`account_delegates`][account_delegates] | `/api/accounts/delegates?address=` + `[input]` | field | Named `delegates` list of delegates account votes for  |
-| [`block`][block] | `/api/blocks/get?id=` + `[input]` | list | Full information of block with id = `input` |
-| [`blocks`][blocks] | `/api/blocks` + `[input]` | field | Named `blocks` list of blocks filtered by `input` |
-| !!!!! [`state`][state] | `/api/states/get?id=` + `[input]` | list | List of transacions `type = 9` with asset type `state` |
-| [`delegate`][delegate] | `/api/delegates/get?username=` + `[input]` | field | Named `delegate` block information of delegate with username = `[input]` |
-| [`delegate_voters`][delegate_voters] | `/api/delegates/voters?publicKey=` + `[input]` | field ! Named `accounts` list of voters of delegate with publicKey = `[input]` |
-| [`delegate_forged`][delegate_forged] | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` + `[input]` | string | Forging activity of delegate with publicKey = `[input]` |
-|!!!!! [`transaction`][transaction] | `/api/transactions/get?id=` + `[input]` | !!!!! list | Transaction with id = `[input]` |
-| [`transactions`][transactions] | `/api/transactions?` + `[input]` | list | List of transactions filtered by `input` |
-| `uri` | `/api/` + `[input]`| - |
+| `account` | `/api/accounts?address=` + `[input]` | ADAMANT address | [Account's information][account] |
+| `account_delegates` | `/api/accounts/delegates?address=` + `[input]` | ADAMANT address | [Votes of specific ADAMANT account][account_delegates] — list of delegates. Returned `delegates` field of result. |
+| `block` | `/api/blocks/get?id=` + `[input]` | Block's id | [Full information about specific block][block] |
+| `blocks` | `/api/blocks` + `[input]` | [Filter conditions][blocks] | [List of blocks][blocks] filtered by `input`. Returned `blocks` field of result. |
+| `states` | `/api/states/get` + `[input]` | [Filter conditions][filters] | [Fetch data from KVS][state] |
+| `delegate` | `/api/delegates/get?username=` + `[input]` | Delegate's name | [Information for delegete by username][delegate] |
+| `delegate_voters` | `/api/delegates/voters?publicKey=` + `[input]` | Delegate's publicKey | [List of delegete's voters][delegate_voters] |
+| `delegate_forged` | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` + `[input]` | Delegate's publicKey | [Forging stats of delegate][delegate_forged] |
+| `transaction` | `/api/transactions/get?id=` + `[input]` | Tx ID | [Transaction with specific ID][transaction] |
+| `transactions` | `/api/transactions?` + `[input]` | [Filter conditions][filters] | [List of transactions][transactions] filtered by `input` |
 
 Examples:
 
@@ -153,6 +151,8 @@ To decode information from ADAMANT blockchain transaction you can use [`decodeMs
 [state]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States
 [delegate]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Search-for-Delegates
 [delegate_voters]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Voters
-[delegate_forged]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Forged-Amount-by-Account
+[delegate_forged]: https://github.com/Adamant-im/adamant/wiki/API-Specification#get-delegate-stats
 [transaction]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Transaction-by-Id
 [transactions]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions
+
+[filters]: https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language

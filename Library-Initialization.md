@@ -20,6 +20,6 @@ const txChat = (await api.get('uri', 'chats/get/?recipientId=' + Store.user.ADM.
 
 ```
 
-List of ADAMANT nodes is an array including nodes you want to connect. The library does the Health Check — pings all the nodes in the list using `status` endpoint, and connect to node which alive and with actual height. See an [example of ADAMANT nodes list](https://github.com/Adamant-im/adamant-exchangebot/blob/master/config.json).
+List of ADAMANT nodes is an array including nodes you want to connect. The library does the Health Check — pings all the nodes in the list using `status` endpoint, and connect to node which alive and with actual height. See an [example of ADAMANT nodes list](https://github.com/Adamant-im/adamant-exchangebot/blob/master/config.json). Though you can connect any ADAMANT nodes with enabled API, it is [recommended to run your own node](https://github.com/Adamant-im/adamant/wiki/Best-Practices).
 
 Log object is used to log current operations. You must implement `error`, `info`, `warn` an `log` methods. See an [example](https://github.com/Adamant-im/adamant-exchangebot/blob/master/helpers/log.js). If no log provided, the library uses system console.

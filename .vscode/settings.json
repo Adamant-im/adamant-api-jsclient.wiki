@@ -1,4 +1,14 @@
 {
+    "name": "ForNAV",
+    "description": "ForNAV Rules",
+    "generalAction": "Hidden",
+    "rules": [
+        {
+            "id": "MD041",
+            "action": "Hidden",
+            "justification": "Not possible to solve"
+        }
+    ],
     "spellright.language": [
         "en",
         "ru"
@@ -6,6 +16,12 @@
     "spellright.documentTypes": [
         "markdown",
         "latex",
-        "plaintext"
-    ]
+        "plaintext",
+        "javascript"
+    ],
+    "markdownlint.config": {
+        "MD033": false,
+        "MD040": false,
+        "MD041": false
+    }
 }

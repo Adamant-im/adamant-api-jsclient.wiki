@@ -1,152 +1,247 @@
 The library allows to send and retrieve transactions/messages, get other blockchain data, and decode messages.
 
-* [get(type, input)](#gettype-input)
+* [get](#get)
+* [getPublicKey](#getPublicKey)
+* [sendTokens](#sendTokens)
+* [sendMessage](#sendMessage)
 * [syncGet(uri, isUrl, isNoJson)](#syncgeturi-isurl-isnojson)
 * [send(passPhrase, address, payload, type, isEncode, amount_comment)](#sendpassphrase-address-payload-type-isencode-amount_comment)
-* [decodeMsg(msg, senderPublicKey, passPhrase, nonce)](#decodemsgmsg-senderpublickey-passphrase-nonce)
+* [decodeMsg](#decodemsg)
 
-## get(type, input)
+## get
 
-Performs request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+Performs GET-request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+
+Format:
+
+`get(endpoint, params, maxRetries)`
 
 Parameters:
 
-* `type` — endpoint name
-* `input` — [filters and options][filters] for request
+* `endpoint` — node's endpoint, f. e., `accounts/getPublicKey`
+* `params` — endpoint parameters, [filters and options][filters]
+* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 3.
 
-Supported endpoints (values of `type` parameters):
+Returns:
 
-| `type` | API Request | `input` | Result |
-| ------------- | ------------- |------------- |------------- |
-| `account` | `/api/accounts?address=` + `[input]` | ADAMANT address | [Account's information][account] |
-| `account_delegates` | `/api/accounts/delegates?address=` + `[input]` | ADAMANT address | [Votes of specific ADAMANT account][account_delegates] — list of delegates. Returned `delegates` field of result. |
-| `block` | `/api/blocks/get?id=` + `[input]` | Block's id | [Full information about specific block][block] |
-| `blocks` | `/api/blocks` + `[input]` | [Filter conditions][blocks] | [List of blocks][blocks] filtered by `input`. Returned `blocks` field of result. |
-| `states` | `/api/states/get` + `[input]` | [Filter conditions][filters] | [Fetch data from KVS][state] |
-| `delegate` | `/api/delegates/get?username=` + `[input]` | Delegate's name | [Information for delegete by username][delegate] |
-| `delegate_voters` | `/api/delegates/voters?publicKey=` + `[input]` | Delegate's publicKey | [List of delegete's voters][delegate_voters] |
-| `delegate_forged` | `/api/delegates/forging/getForgedByAccount?generatorPublicKey=` + `[input]` | Delegate's publicKey | [Forging stats of delegate][delegate_forged] |
-| `transaction` | `/api/transactions/get?id=` + `[input]` | Tx ID | [Transaction with specific ID][transaction] |
-| `transactions` | `/api/transactions?` + `[input]` | [Filter conditions][filters] | [List of transactions][transactions] filtered by `input` |
-
-Examples:
-
-``const txTrx = (await api.get(`transactions`, `fromHeight=` + (Store.lastHeight - 5) + `&and:recipientId=` + Store.user.ADM.address + `&and:type=0`)).transactions;``
-
-Any other ADAMANT endpoint can be requested — set `type` to `uri` and `input` to [full endpoint with parameters](https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language).
+Promise of [formatted request results](#formatted-request-results).
 
 Example:
 
-``const txChat = (await api.get(`uri`, `chats/get/?recipientId=` + Store.user.ADM.address + `&orderBy=timestamp:desc&fromHeight=` + (Store.lastHeight - 5))).transactions;``
+`get('accounts/getPublicKey', { address: 'U6386412615727665758' })`
 
-## syncGet(uri, isUrl, isNoJson)
+## sendTokens
 
-Performs request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification) or custom URL using Promise.
+Creates [Token Transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-0-token-transfer-transaction) transaction, signs it, and broadcasts to ADAMANT network.
 
-Parameters:
+Format:
 
-* `uri` — endpoint name or full custom url
-* `isUrl` — specify if `uri` is a custom URL. Default is `false` and `uri` refers to endpoint name.
-* `isNoJson` — set to `true` to get full response body. Default is `false` and JSON object returned.
-
-Returns results of a request — JSON object or full response body depending on `isNoJson` parameter.
-
-Examples:
-
-``const data = await api.syncGet(config.infoservice + `/get`, true);``
-
-``const resp = await api.syncGet(`/api/states/get?senderId=${admAddress}&key=${coin.toLowerCase()}:address`);``
-
-## send(passPhrase, address, payload, type, isEncode, amount_comment)
-
-Creates Token Transfer or Chat transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types).
+`sendTokens(passPhrase, address, amount, isAmountInADM = true, maxRetries)`
 
 Parameters:
 
-* `passPhrase` — sender's passPhrase. Mandatory.
-* `address` — recepient's ADM address. Mandatory.
-* `payload` — amount to send for Token Transfer or message contents for Chat transaction. Amount is in ADM tokens. Message will be [encrypted](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages). Mandatory.
-* `type` — type of `payload`: `tokens` (default) for Token Transfer or `message` / `rich` / `signal` for Chat transaction. Optional.
-* `isEncode` — set to `true` in case you don't need to broadcast a formed transaction — function will return transaction object. Default is `false` and transaction will be broadcasted and its results are returned.
-* `amount_comment` — amount of ADM tokens to send with message. For Chat transactions only. Optional.
+* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
+* `address` — recipient's ADAMANT address
+* `amount` — amount to send, number or string
+* `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
+* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
 
-Returns results of proccessing a transaction or formed transaction object depending on `isEncode` parameter.
+Returns:
 
-Examples:
+Promise of [formatted request results](#formatted-request-results).
 
-``` js
+Example:
 
-let address = senderKvsOutAddress;
-let value = outAmount;
-let comment = '';
+`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '10.09876543')`
 
-if (add_comment) {
-	comment = `Hey, you are lucky! Waiting for new bets!`;
-}
+## sendMessage
 
-let res;
-if (comment){
-	res = api.send(User.passPhrase, address, comment, `message`, null, value);
-} else {
-	res = api.send(User.passPhrase, address, value);
-}
+Creates Message transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types). Along with sending a message, you can transfer ADM tokens in one transaction.
 
-console.log(`Send results: `, res);
+Format:
 
-if (!res) {
-	return {
-		success: false
-	};
-}
-return {
-	success: res.success,
-	hash: res.transactionId
-};
-```
+`sendMessage(passPhrase, address, message, message_type = 'basic', amount, isAmountInADM = true, maxRetries)`
 
-``` js
-sendAdmMsg(address, msg, type = `message`) {
-	try {
-		let msg_markdown = msg.replace(/[^\*]\*[^\*]/g, `**`);
-		return api.send(config.passPhrase, address, msg_markdown, type).success || false;
-	} catch (e) {
-		return false;
-	}
-}
-```
+Parameters:
 
-## decodeMsg(msg, senderPublicKey, passPhrase, nonce)
+* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
+* `address` — recipient's ADAMANT address
+* `message` — message plain text in case of basic message. Stringified JSON in case of rich or signal messages. Example  ``
+* `message_type` — type of message: basic, rich, or signal
+* `amount` — amount of ADM tokens to send with a message, number or string. If amount is set, `message` field will be used as a comment for ADM transfer of basic message.
+* `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
+* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+
+Returns:
+
+Promise of [formatted request results](#formatted-request-results).
+
+Example of basic message:
+
+`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'Hi, Joe Doe!')`
+
+Example of token transfer with a comment:
+
+`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'It is a comment for a transfer', 'basic', '10.09876543')`
+
+Example of rich message for Ether in-chat transfer:
+
+`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
+
+## decodeMsg
 
 [Decrypts](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) a message.
+
+Format:
+
+`decodeMsg(msg, senderPublicKey, passPhrase, nonce)`
 
 Parameters:
 
 * `msg` — message to decrypt
 * `senderPublicKey` — sender's public key
-* `passPhrase` — recepient's 12 words Mnemonic ADM passPhrase
+* `passPhrase` — recipient's 12 words mnemonic ADM passPhrase
 * `nonce` — nonce
 
-Returns decrypted message.
+Returns:
+
+Decrypted message, string.
 
 Example:
 
 ``` js
-const chat = tx.asset.chat;
-if (chat) {
-	msg = api.decodeMsg(chat.message, tx.senderPublicKey, config.passPhrase, chat.own_message).trim();
+api.get('transactions/get', { id: '12154642911137703318', returnAsset: 1 }).then(response => {
+  if (response.success) {
+    const chat = response.data.transaction.asset.chat;
+    if (chat) {
+      msg = api.decodeMsg(chat.message, response.data.transaction.senderPublicKey, config.passPhrase, chat.own_message);
+    }
+  }
+})
+```
+
+## Formatted request results
+
+Get and send requests return an object with keys:
+
+* `success` — if http request was successful, and a node replied with success, `true`. Otherwise, `false`.
+* `data` — if http request was successful, contains node's reply. Otherwise, it's `undefined`.
+* `details` — additional information of http request
+* `errorMessage` — if `success` is `false`, contains an error message. Error message starts with `Node's reply:` when http request was successful, but a node haven't processed it (`data.success` is `false`). If `success` is `true`, `errorMessage` is `undefined`.
+
+Node's reply `data` is an object returned by [endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification). Example:
+
+``` json
+{
+  "success": true,
+  "nodeTimestamp": 58665858,
+  "account": {
+    "address": "U777355171330060015",
+    "unconfirmedBalance": "4509718944753",
+    "balance": "4509718944753",
+    "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
+    "unconfirmedSignature": 0,
+    "secondSignature": 0,
+    "secondPublicKey": null,
+    "multisignatures": [],
+    "u_multisignatures": []
+  }
 }
 ```
 
+Http request `details` object includes:
 
-[account]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Account-Information-from-Address
-[account_delegates]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Vote-Data-for-Account
-[block]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Block-by-Id
-[blocks]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Blocks
-[state]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-States
-[delegate]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Search-for-Delegates
-[delegate_voters]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Voters
-[delegate_forged]: https://github.com/Adamant-im/adamant/wiki/API-Specification#get-delegate-stats
-[transaction]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-Transaction-by-Id
-[transactions]: https://github.com/Adamant-im/adamant/wiki/API-Specification#Get-List-of-Transactions
+* `status` — http code of request
+* `statusText` — http status description
+* `error` — http response error info
+* `message` — additional error info, if available
+* `response` — full http response
+
+Example of successful response results:
+
+``` json
+{
+  "success": true,
+  "data": {
+    "success": true,
+    "nodeTimestamp": 117734677,
+    "delegate": {
+      "username": "noisy_pool",
+      "address": "U17540241492452900105",
+      "publicKey": "677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
+      "vote": "197161968259285",
+      "votesWeight": "68008019722789",
+      "producedblocks": 135519,
+      "missedblocks": 876,
+      "rate": 71,
+      "rank": 71,
+      "approval": 0.64,
+      "productivity": 99.36
+    }
+  },
+  "details": {
+    "status": 200,
+    "statusText": "OK",
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": [Object],
+      "config": [Object],
+      "request": [ClientRequest],
+      "data": [Object]
+    }
+  }
+}
+```
+
+Successful http request, but a node haven't processed it:
+
+``` json
+{
+  "success": false,
+  "data": {
+    "success": false,
+    "nodeTimestamp": 117734954,
+    "error": "Delegate not found"
+  },
+  "errorMessage": "Node's reply: Delegate not found",
+  "details": {
+    "status": 200,
+    "statusText": "OK",
+    "response": {
+      "status": 200,
+      "statusText": "OK",
+      "headers": [Object],
+      "config": [Object],
+      "request": [ClientRequest],
+      "data": [Object]
+    }
+  }
+}
+```
+
+Unsuccessful http request:
+
+``` json
+{
+  "success": false,
+  "data": undefined,
+  "errorMessage": "Error: Request failed with status code 404. Message: Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
+  "details": {
+    "status": 404,
+    "statusText": "Not Found",
+    "error": "Error: Request failed with status code 404",
+    "message": "Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
+    "response": {
+      "status": 404,
+      "statusText": "Not Found",
+      "headers": [Object],
+      "config": [Object],
+      "request": [ClientRequest],
+      "data": "Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641\n"
+    }
+  }
+}
+```
 
 [filters]: https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language

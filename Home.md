@@ -7,6 +7,7 @@ Main API features:
 
 * [[Library Initialization]]
 * [[API Specification]]
+* [[Encrypting and Decrypting Messages]]
 
 Additional features:
 

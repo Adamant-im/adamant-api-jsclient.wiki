@@ -1,10 +1,11 @@
-The library allows to send and retrieve transactions/messages, get other blockchain data, and decode messages.
+The library allows to send and retrieve transactions/messages, and get other data from blockchain.
 
 * [get](#get)
 * [getPublicKey](#getPublicKey)
 * [sendTokens](#sendTokens)
 * [sendMessage](#sendMessage)
-* [decodeMsg](#decodemsg)
+
+Methods return [formatted request results](#formatted-request-results).
 
 ## get
 
@@ -74,7 +75,7 @@ Example:
 
 ## sendMessage
 
-Creates Message transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types). Along with sending a message, you can transfer ADM tokens in one transaction.
+Encrypts a message, creates Message transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types). Along with sending a message, you can transfer ADM tokens in one transaction.
 
 Format:
 
@@ -84,7 +85,7 @@ Parameters:
 
 * `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
 * `addressOrPublicKey` — recipient's ADAMANT address or public key. Using public key is faster, as the library wouldn't request it from the network. Though it caches public keys, and next request with address will be processed as fast as with public key.
-* `message` — message plain text in case of basic message. Stringified JSON in case of rich or signal messages. Example  ``
+* `message` — message plain text in case of basic message. Stringified JSON in case of rich or signal messages. The library will encrypt a message.
 * `message_type` — type of message: basic, rich, or signal
 * `amount` — amount of ADM tokens to send with a message, number or string. If amount is set, `message` field will be used as a comment for ADM transfer of basic message.
 * `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
@@ -105,38 +106,6 @@ Example of token transfer with a comment:
 Example of rich message for Ether in-chat transfer:
 
 `sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
-
-## decodeMsg
-
-[Decrypts](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages) a message.
-
-Format:
-
-`decodeMsg(msg, senderPublicKey, passPhrase, nonce)`
-
-Parameters:
-
-* `msg` — message to decrypt
-* `senderPublicKey` — sender's public key
-* `passPhrase` — recipient's 12 words mnemonic ADM passPhrase
-* `nonce` — nonce
-
-Returns:
-
-Decrypted message, string.
-
-Example:
-
-``` js
-api.get('transactions/get', { id: '12154642911137703318', returnAsset: 1 }).then(response => {
-  if (response.success) {
-    const chat = response.data.transaction.asset.chat;
-    if (chat) {
-      msg = api.decodeMsg(chat.message, response.data.transaction.senderPublicKey, config.passPhrase, chat.own_message);
-    }
-  }
-})
-```
 
 ## Formatted request results
 

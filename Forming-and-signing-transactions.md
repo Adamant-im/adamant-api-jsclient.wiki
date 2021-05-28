@@ -1,4 +1,6 @@
-Allows to create and sign transactions in ADAMANT network.
+Allows to create and sign transactions, which you can then broadcast to ADAMANT network, using `transactionFormer` module of the library.
+
+* [createTransaction](#createtransactiontype-data)
 
 Further reading:
 
@@ -12,25 +14,19 @@ Forms and signs transaction of provided type with data.
 
 Parameters:
 
-* `type` — type of transaction, `Integer`
-* `data` — object whch includes transaction's fields. Specific for transaction type.
+* `type` — type of transaction, integer
+* `data` — object which includes transaction's fields. Specific for transaction type.
 
-Returns formed transaction with signature, ready for broadcasting to ADAMANT network.
+Returns formed transaction object with signature, ready for broadcasting to ADAMANT network.
 
-Example for Token Transfer Transaction: 
+Example for Token Transfer Transaction:
 
 ``` js
-const amount = parseInt(parseFloat(String(payload)) * SAT);
 const data = {
-    keyPair,
-    recipientId,
-    amount
+  keyPair,
+  recipientId: address,
+  amount: amountInSat
 };
-const transaction = transactionFormer.createTransaction(constants.transactionTypes.SEND, data);
-const res = JSON.parse(request('POST', hotNode() + '/api/transactions/process', {
-    json: {
-        transaction
-    }
-}).getBody().toString());
 
+const transaction = api.transactionFormer.createTransaction(constants.transactionTypes.SEND, data);
 ```

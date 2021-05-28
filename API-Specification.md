@@ -4,8 +4,6 @@ The library allows to send and retrieve transactions/messages, get other blockch
 * [getPublicKey](#getPublicKey)
 * [sendTokens](#sendTokens)
 * [sendMessage](#sendMessage)
-* [syncGet(uri, isUrl, isNoJson)](#syncgeturi-isurl-isnojson)
-* [send(passPhrase, address, payload, type, isEncode, amount_comment)](#sendpassphrase-address-payload-type-isencode-amount_comment)
 * [decodeMsg](#decodemsg)
 
 ## get
@@ -19,7 +17,7 @@ Format:
 Parameters:
 
 * `endpoint` — node's endpoint, f. e., `accounts/getPublicKey`
-* `params` — endpoint parameters, [filters and options][filters]
+* `params` — endpoint parameters object, [filters and options][filters]
 * `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 3.
 
 Returns:
@@ -29,6 +27,26 @@ Promise of [formatted request results](#formatted-request-results).
 Example:
 
 `get('accounts/getPublicKey', { address: 'U6386412615727665758' })`
+
+## getPublicKey
+
+To get account's public key, you can use [get](#get), but getPublicKey() method is more convenient in many cases, and it caches public keys.
+
+Format:
+
+`getPublicKey(address)`
+
+Parameters:
+
+* `address` — ADAMANT address
+
+Returns:
+
+Promise of public key, string. If unable to get public key for any reason, `false`.
+
+Example:
+
+`getPublicKey('U6386412615727665758')`
 
 ## sendTokens
 
@@ -41,7 +59,7 @@ Format:
 Parameters:
 
 * `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `address` — recipient's ADAMANT address
+* `addressOrPublicKey` — recipient's ADAMANT address (preferred) or public key. If you'll pass public key, the library will derive address from it.
 * `amount` — amount to send, number or string
 * `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
 * `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
@@ -65,7 +83,7 @@ Format:
 Parameters:
 
 * `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `address` — recipient's ADAMANT address
+* `addressOrPublicKey` — recipient's ADAMANT address or public key. Using public key is faster, as the library wouldn't request it from the network. Though it caches public keys, and next request with address will be processed as fast as with public key.
 * `message` — message plain text in case of basic message. Stringified JSON in case of rich or signal messages. Example  ``
 * `message_type` — type of message: basic, rich, or signal
 * `amount` — amount of ADM tokens to send with a message, number or string. If amount is set, `message` field will be used as a comment for ADM transfer of basic message.
@@ -78,15 +96,15 @@ Promise of [formatted request results](#formatted-request-results).
 
 Example of basic message:
 
-`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'Hi, Joe Doe!')`
+`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'Hi, Joe Doe!')`
 
 Example of token transfer with a comment:
 
-`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'It is a comment for a transfer', 'basic', '10.09876543')`
+`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'It is a comment for a transfer', 'basic', '10.09876543')`
 
 Example of rich message for Ether in-chat transfer:
 
-`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
+`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
 
 ## decodeMsg
 

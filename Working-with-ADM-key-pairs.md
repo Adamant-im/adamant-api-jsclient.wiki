@@ -1,14 +1,16 @@
-The library offers to create new passPhrase, make public and private key pair and ADM address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
+The library offers to create new ADAMANT account — a passPhrase, public key and private key, and ADM address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
 
-Refer to `adamant-api/helpers/keys` module to access these methods:
+* [createNewPassPhrase](#createNewPassPhrase)
+* [makeKeypairFromHash](#makeKeypairFromHashhash)
+* [createHashFromPassPhrase](#createHashFromPassPhrasepassPhrase)
+* [createKeypairFromPassPhrase](#createKeypairFromPassPhrasepassPhrase)
+* [createAddressFromPublicKey](#createAddressFromPublicKeypublicKey)
 
-``` js
-const keys = require('adamant-api/helpers/keys');
-```
+Refer to `keys` module to access these methods.
 
 ## createNewPassPhrase()
 
-Creates new Mnemonic passPhrase with Engish words.
+Creates new Mnemonic passPhrase with English words.
 
 Parameters: none.
 
@@ -20,7 +22,7 @@ Creates public and private keys with provided hash using Sodium (NaCl).
 
 Parameters:
 
-* `hash` — SHA-256 hash of passPhase to generate key pair, `Hash` object from `crypto` library
+* `hash` — SHA-256 hash of passPhase to generate key pair. You can use createHashFromPassPhrase
 
 Returns:
 

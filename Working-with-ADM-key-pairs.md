@@ -12,9 +12,9 @@ Refer to `keys` module to access these methods.
 
 Creates new Mnemonic passPhrase with English words.
 
-Parameters: none.
+Parameters: none
 
-Returns: new random passPhrase, `String`
+Returns: new random passPhrase, string
 
 ## makeKeypairFromHash(hash)
 
@@ -22,7 +22,7 @@ Creates public and private keys with provided hash using Sodium (NaCl).
 
 Parameters:
 
-* `hash` — SHA-256 hash of passPhase to generate key pair. You can use createHashFromPassPhrase
+* `hash` — SHA-256 hash of passPhase to generate key pair. You can use [createHashFromPassPhrase](#createHashFromPassPhrasepassPhrase) to derive `hash`.
 
 Returns:
 
@@ -35,9 +35,9 @@ Creates SHA-256 hash from provided passPhrase.
 
 Parameters:
 
-* `passPhrase` — 12 words Mnemonic passPhrase to generate hash, `String`
+* `passPhrase` — 12 words Mnemonic passPhrase to generate hash, string
 
-Returns: generated `Hash` object from `crypto` library
+Returns: generated `hash` object using `crypto` library
 
 ## createKeypairFromPassPhrase(passPhrase)
 
@@ -45,7 +45,7 @@ Creates public and private keys with provided passPhrase using Sodium (NaCl).
 
 Parameters:
 
-* `passPhrase` — 12 words Mnemonic passPhrase to generate hash, `String`
+* `passPhrase` — 12 words Mnemonic passPhrase to generate key pair, string
 
 Returns:
 
@@ -55,23 +55,23 @@ Returns:
 Example:
 
 ``` js
-let keysPair;
+let keyPair;
 try {
-    keysPair = keys.createKeypairFromPassPhrase(config.passphrase);
+  keyPair = keys.createKeypairFromPassPhrase(config.passPhrase);
 } catch (e) {
-    exit('Passphrase is not valid! Error: ' + e);
+  console.log(`Invalid passPhrase. Error: ` + e);
 }
 ```
 
 ## createAddressFromPublicKey(publicKey)
 
-Generates ADAMANT address from provided publicKey.
+Derives ADAMANT address from provided publicKey.
 
 Parameters:
 
 * `publicKey` — account's publicKey
 
-Returns: ADAMANT address, `String`
+Returns: ADAMANT address, string
 
 Example:
 

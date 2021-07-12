@@ -24,3 +24,29 @@ Example:
 ``` js
 const ethPrivateKey = api.eth.keys(config.passPhrase).privateKey;
 ```
+
+# Generating DASH key pair
+
+Refer to `dash` module of the library.
+
+## keys(passPhrase)
+
+Generates Dash address and private keys with provided passPhrase of ADM account.
+
+Parameters:
+
+* `passPhrase` — 12 words Mnemonic ADM passPhrase to generate keys, string
+
+Returns:
+
+* `address` — Dash address, bound to ADM account of provided passPhrase
+* `privateKey` — regular 256-bit (32 bytes, 64 characters) private key
+* `privateKeyWIF` — Wallet Import Format (52 base58 characters)
+* `keyPair` — bitcoinjs-lib's ECPair object
+* `network` — coininfo's network info
+
+Example:
+
+``` js
+const dashKeys = api.dash.keys(config.passPhrase);
+```

@@ -144,7 +144,7 @@ Format:
 Parameters:
 
 * `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `votes` — PublicKeys, ADM addresses and delegate names for upvote and downvote. For upvote, add leading `+` to delegate's vote. For downvote, add leading `-` to delegate's vote.
+* `votes` — PublicKeys, ADM addresses and delegate names for upvote and downvote. For upvote, add leading `+` to delegate's vote. For downvote, add leading `-` to delegate's vote. It would be more efficient to pass publicKey, otherwise the api will make additional queries.
 * `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
 
 Returns:

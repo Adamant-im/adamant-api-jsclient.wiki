@@ -4,6 +4,8 @@ The library allows to send and retrieve transactions/messages, and get other dat
 * [getPublicKey](#getPublicKey)
 * [sendTokens](#sendTokens)
 * [sendMessage](#sendMessage)
+* [newDelegate](#newDelegate)
+* [voteForDelegate](#voteForDelegate)
 
 Methods return [formatted request results](#formatted-request-results).
 
@@ -107,6 +109,58 @@ Example of rich message for Ether in-chat transfer:
 
 `sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
 
+## newDelegate
+
+Registers user account as delegate
+
+Format:
+
+`newDelegate(passPhrase, username, maxRetries = 4)`
+
+Parameters:
+
+* `passPhrase` — account's passPhrase.
+* `username` — Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols `!@$&_`.
+* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+
+Returns:
+
+Promise of [formatted request results](#formatted-request-results).
+
+Example of creating delegate:
+
+```js
+newDelegate('only ladder great same figure click organ metal main tide expand protect', 'delegate_name')
+```
+
+## voteForDelegate
+
+Creates [Vote For Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-3-vote-for-delegate-transaction) transaction, signs it, and broadcasts to ADAMANT network.
+
+Format:
+
+`voteForDelegate(passPhrase, votes, maxRetries = 4)`
+
+Parameters:
+
+* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
+* `votes` — PublicKeys, ADM addresses and delegate names for upvote and downvote. For upvote, add leading `+` to delegate's vote. For downvote, add leading `-` to delegate's vote.
+* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+
+Returns:
+
+Promise of [formatted request results](#formatted-request-results).
+
+Example:
+
+```js
+voteForDelegate('only ladder great same figure click organ metal main tide expand protect', [
+  '+lynx',
+  '+U777355171330060015',
+  '-a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34'
+])
+```
+
 ## Formatted request results
 
 Get and send requests return an object with keys:
@@ -114,7 +168,7 @@ Get and send requests return an object with keys:
 * `success` — if http request was successful, and a node replied with success, `true`. Otherwise, `false`.
 * `data` — if http request was successful, contains node's reply. Otherwise, it's `undefined`.
 * `details` — additional information of http request
-* `errorMessage` — if `success` is `false`, contains an error message. Error message starts with `Node's reply:` when http request was successful, but a node haven't processed it (`data.success` is `false`). If `success` is `true`, `errorMessage` is `undefined`.
+* `errorMessage` — if `success` is `false`, contains an error message. Error message starts with `Node's reply:` when http request was successful, but a node haven't processed it (`data.success` is `false`). If `success` is `true`, `errorMessage` is `undefined`.
 
 Node's reply `data` is an object returned by [endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification). Example:
 

@@ -3,21 +3,28 @@ You can install API JS library using `npm` or add it to project's dependencies. 
 Initialize the library, passing list of ADAMANT nodes and log object. It's better to initialize API library in a separate module `api.js`, and then refer to it.
 
 ``` js
-// file api.js
+// api.js
+const adamantApi = require('adamant-api');
+const customLogger = require('./logger.js');
+
 const nodesList = [
-  "http://localhost:36666",
-  "https://endless.adamant.im",
-  "https://clown.adamant.im",
-  "http://23.226.231.225:36666",
-  "http://88.198.156.44:36666",
-  "https://lake.adamant.im"
+  'http://localhost:36666',
+  'https://endless.adamant.im',
+  'https://clown.adamant.im',
+  'http://23.226.231.225:36666',
+  'http://88.198.156.44:36666',
+  'https://lake.adamant.im'
 ];
-module.exports = require('adamant-api')({ node: nodesList, logLevel: 'info' }, log);
+
+module.exports = adamantApi({
+  node: nodesList,
+  logLevel: 'info'
+}, customLogger);
 ```
 
 List of ADAMANT nodes `node` is an array including nodes you want to connect.
 
-Object `log` is used to log current operations. It must implement `error`, `info`, `warn` an `log` methods. See an [example](https://github.com/Adamant-im/adamant-exchangebot/blob/master/helpers/log.js). If no log provided, the library uses the system console.
+Object `customLogger` is used to log current operations. It must implement `error`, `info`, `warn` an `log` methods. See an [example](https://github.com/Adamant-im/adamant-exchangebot/blob/master/helpers/log.js). If no logger provided, the library uses the system console.
 
 The library will use verbosity according to `logLevel` parameter: it can be `none` < `error` < `warn` < `info` < `log`.
 

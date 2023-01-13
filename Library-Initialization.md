@@ -27,7 +27,8 @@ const callback = () => console.log(
 const options = {
   node: nodesList,
   logLevel: 'info',
-  checkHealthAtStartup: false // default is true
+  checkHealthAtStartup: false, // default is true
+  checkNodeTimeout: 10000, // 10 seconds, default value is 4000
 };
 
 module.exports = adamantApi(options, customLogger, callback);
@@ -38,6 +39,8 @@ List of ADAMANT nodes `options.node` is an array including nodes you want to con
 The library will use verbosity according to `options.logLevel` parameter: it can be `none` < `error` < `warn` < `info` < `log`.
 
 If `options.checkHealthAtStartup` is set to false, the API library will update node statuses only when request is failed
+
+By default, `adamant-api` will consider node as unavailable if it doesn't respond within 4 seconds. You can control the time by setting `options.checkNodeTimeout` in milliseconds. Set it to `0` for infinite wait
 
 Object `customLogger` is used to log current operations. It must implement `error`, `info`, `warn` an `log` methods. See an [example](https://github.com/Adamant-im/adamant-exchangebot/blob/master/helpers/log.js). If no logger provided, the library uses the system console.
 

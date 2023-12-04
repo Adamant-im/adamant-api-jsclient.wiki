@@ -2,7 +2,7 @@
 
 The library offers methods to encrypt and decrypt messages and KVS records.
 
-* [decodeMsg](#decodemsg)
+* [decodeMessage](#decodeMessage)
 * [encodeMessage](#encodeMessage)
 
 Further reading:
@@ -10,54 +10,107 @@ Further reading:
 * [Encrypting and Decrypting Messages — details](https://github.com/Adamant-im/adamant/wiki/Encrypting-and-Decrypting-Messages)
 * [Encryption overview in ADAMANT Messenger](https://medium.com/adamant-im/encryption-overview-in-adamant-messenger-878ecec1ff78)
 
-## decodeMsg
+## `decodeMessage()`
 
 Decrypts a message or KVS record, retrieved from ADAMANT blockchain.
 
-Format:
+- **Typing**
 
-`decodeMsg(msg, senderPublicKey, passPhrase, nonce)`
+  ```ts
+  function decodeMessage(
+    message: string,
+    senderPublicKey: Uint8Array | string,
+    keyPairOrPassphrase: string | KeyPair,
+    nonce: string
+  ): string;
+  ```
 
-Parameters:
+- **Parameters**
 
-* `msg` — message to decrypt
-* `senderPublicKey` — sender's public key
-* `passPhrase` — recipient's 12 words mnemonic ADM passPhrase
-* `nonce` — nonce
+  * `message` — message to decrypt
+  * `senderPublicKey` — sender's public key
+  * `passPhrase` — recipient's 12 words mnemonic ADAMANT passphrase
+  * `nonce` — nonce
 
-Returns:
+- **Returns**
 
-Decrypted message, string. Or empty string, if unable to decrypt.
+  Decrypted message, string. Or empty string, if unable to decrypt.
 
-Example:
+- **Throws**
 
-``` js
-api.get('transactions/get', { id: '12154642911137703318', returnAsset: 1 }).then(response => {
+  Error when passed invalid parameter.
+
+- **Example**
+
+  ``` js
+  import { decodeMessage } from 'adamant-api'
+
+  import { config } from './config.js'
+  import { api } from './api.js'
+
+  const response = await api.getTransaction('12154642911137703318', {
+    returnAsset: 1
+  })
+
   if (response.success) {
-    const chat = response.data.transaction.asset.chat;
+    const { asset, senderPublicKey } = response.data.transaction
+    const { message, own_message } = asset.chat
+
     if (chat) {
-      msg = api.decodeMsg(chat.message, response.data.transaction.senderPublicKey, config.passPhrase, chat.own_message);
+      const decodedMessage = decodeMessage(
+        message,
+        senderPublicKey,
+        config.passphrase,
+        own_message
+      )
+
+      console.log(decodedMessage)
     }
   }
-})
-```
+  ```
 
-## encodeMessage
+## `encodeMessage()`
 
-Encodes a message or KVS record. Use `encryptor` module of the library.
+Encodes a message or KVS record.
 
-Note: you don't need to encrypt a message when using [sendMessage](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#sendMessage), it encrypts a message by default.
+> **Note**
+> You do NOT need to encrypt a message when using [`sendMessage()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#sendMessage), it encrypts a message by default.
 
-Format:
+- **Typing**
 
-`encryptor.encodeMessage(msg, keypair, recipientPublicKey)`
+  ```ts
+  function encodeMessage(
+    message: string,
+    keypair: KeyPair,
+    recipientPublicKey: Uint8Array | string
+  ): { message: string, own_message: string };
+  ```
 
-Parameters:
+- **Parameters**
 
-* `msg` — message to encrypt
-* `keypair` — sender's public and private keys
-* `recipientPublicKey` — recipients's public key
+  * `message` — message to encrypt
+  * `keypair` — sender's public and private keys
+  * `recipientPublicKey` — recipient's public key
 
-Returns:
+- **Returns**
 
-Object with strings of encrypted `message` and nonce `own_message`.
+  Object with strings of encrypted `message` and nonce `own_message`.
+
+- **Example**
+
+  ```js
+  import {
+    encodeMessage,
+    createNewPassphrase,
+    createKeypairFromPassphrase
+  } from 'adamant-api'
+  import { api } from './api.js'
+
+  const passphrase = createNewPassphrase()
+  const keypair = createKeypairFromPassphrase(passphrase)
+
+  const recipientPublicKey = await api.getPublicKey('U1234...')
+
+  const encodedMessage = encodeMessage('Hello, world!', keypair, recipientPublicKey)
+  console.log(encodedMessage)
+  ```

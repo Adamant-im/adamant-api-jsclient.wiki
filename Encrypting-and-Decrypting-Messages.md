@@ -73,7 +73,7 @@ Decrypts a message or KVS record, retrieved from ADAMANT blockchain.
 
 Encodes a message or KVS record.
 
-> **Note**
+> [!NOTE]
 > You do NOT need to encrypt a message when using [`sendMessage()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#sendMessage), it encrypts a message by default.
 
 - **Typing**

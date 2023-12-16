@@ -1,6 +1,6 @@
 [Messages](https://github.com/Adamant-im/adamant/wiki/Message-Types) and [KVS records](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS) are encrypted using Curve25519, Salsa20, and Poly1305 [NaCl box](https://nacl.cr.yp.to/box.html) and [NaCL.secretbox](https://nacl.cr.yp.to/secretbox.html) cipher algorithms respectively, then packed in transactions, which are [signed](https://github.com/Adamant-im/adamant-api-jsclient/wiki/Forming-and-signing-transactions) and broadcasted to ADAMANT network.
 
-The library offers methods to encrypt and decrypt messages and KVS records.
+The library offers the following methods to encrypt and decrypt messages and KVS records.
 
 * [decodeMessage](#decodeMessage)
 * [encodeMessage](#encodeMessage)

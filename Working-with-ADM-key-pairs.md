@@ -1,10 +1,10 @@
 The library offers to create new ADAMANT account — a passphrase, key pair (public key & private key), and ADAMANT address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
 
 * [`createNewPassphrase()`](#createNewPassphrase)
-* [`makeKeypairFromHash()`](#makeKeypairFromHashhash)
-* [`createHashFromPassphrase()`](#createHashFromPassPhrasepassPhrase)
-* [`createKeypairFromPassphrase()`](#createKeypairFromPassPhrasepassPhrase)
-* [`createAddressFromPublicKey()`](#createAddressFromPublicKeypublicKey)
+* [`makeKeypairFromHash()`](#makeKeypairFromHashh)
+* [`createHashFromPassphrase()`](#createHashFromPassphrase)
+* [`createKeypairFromPassphrase()`](#createKeypairFromPassphrase)
+* [`createAddressFromPublicKey()`](#createAddressFromPublicKey)
 
 ## `createNewPassphrase()`
 
@@ -157,7 +157,7 @@ Derives an ADAMANT address from the given public key.
   import { createKeypairFromPassphrase, createAddressFromPublicKey } from 'adamant-api'
 
   const { publicKey } = createKeypairFromPassphrase(process.env.PASSPHRASE)
-  const address = keys.createAddressFromPublicKey(publicKey)
+  const address = createAddressFromPublicKey(publicKey)
 
   console.log(`Your ADAMANT address: ${address}`)
   ```

@@ -1,7 +1,7 @@
 The library offers to create new ADAMANT account — a passphrase, key pair (public key & private key), and ADAMANT address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
 
 * [`createNewPassphrase()`](#createNewPassphrase)
-* [`makeKeypairFromHash()`](#makeKeypairFromHashh)
+* [`makeKeypairFromHash()`](#makeKeypairFromHash)
 * [`createHashFromPassphrase()`](#createHashFromPassphrase)
 * [`createKeypairFromPassphrase()`](#createKeypairFromPassphrase)
 * [`createAddressFromPublicKey()`](#createAddressFromPublicKey)

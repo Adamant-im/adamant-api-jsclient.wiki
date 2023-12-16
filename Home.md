@@ -11,7 +11,7 @@ ADAMANT JavaScript library API is convenient way to interact with ADAMANT blockc
 
 ## Additional features
 
-* [[Working with ADAMANT key pairs]]
+* [[Working with ADM key pairs]]
 * [[Forming and signing transactions]]
 * [[Calculating transaction id]]
 * [Generating addresses & keys for In-Wallet cryptocurrencies](https://github.com/Adamant-im/adamant-api-jsclient/wiki/Generating-addresses-&-keys-for-In-Wallet-cryptocurrencies)

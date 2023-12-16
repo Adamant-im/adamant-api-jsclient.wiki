@@ -2,7 +2,7 @@ The algorithm for calculating id is described [here](https://github.com/Adamant-
 
 ## getTransactionId()
 
-To get a transaction id using `adamant-api` you need to pass signed transaction with signature to `getTransactionId()` function. This function will return the transaction id as a string.
+To get a transaction id using `adamant-api` you need to pass **signed** transaction with signature to `getTransactionId()` function. This function will return the transaction id as a string.
 
 Example:
 

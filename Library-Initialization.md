@@ -58,14 +58,13 @@ api.onReady(() => {
 export { api }
 ```
 
-Then refer to JS API in other modules:
+Then refer to the API module in your other modules:
 
 ``` js
 // blocksChecker.js
 import { api } from './api.js'
 
 const { data } = await api.getBlocks()
-
 console.log(data)
 ```
 

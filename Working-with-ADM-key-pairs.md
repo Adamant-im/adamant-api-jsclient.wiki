@@ -1,80 +1,163 @@
-The library offers to create new ADAMANT account — a passPhrase, public key and private key, and ADM address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
+The library offers to create new ADAMANT account — a passphrase, key pair (public key & private key), and ADAMANT address. Read more [about ADAMANT account and key pair](https://github.com/Adamant-im/adamant/wiki/Generating-ADAMANT-account-and-key-pair).
 
-* [createNewPassPhrase](#createNewPassPhrase)
-* [makeKeypairFromHash](#makeKeypairFromHashhash)
-* [createHashFromPassPhrase](#createHashFromPassPhrasepassPhrase)
-* [createKeypairFromPassPhrase](#createKeypairFromPassPhrasepassPhrase)
-* [createAddressFromPublicKey](#createAddressFromPublicKeypublicKey)
+* [`createNewPassphrase()`](#createNewPassphrase)
+* [`makeKeypairFromHash()`](#makeKeypairFromHashhash)
+* [`createHashFromPassphrase()`](#createHashFromPassPhrasepassPhrase)
+* [`createKeypairFromPassphrase()`](#createKeypairFromPassPhrasepassPhrase)
+* [`createAddressFromPublicKey()`](#createAddressFromPublicKeypublicKey)
 
-Refer to `keys` module to access these methods.
+## `createNewPassphrase()`
 
-## createNewPassPhrase()
+Generates a new mnemonic passphrase consisting of English words.
 
-Creates new Mnemonic passPhrase with English words.
+- **Typing**
 
-Parameters: none
+  ```ts
+  function createNewPassphrase(): string;
+  ```
 
-Returns: new random passPhrase, string
+- **Parameters**
 
-## makeKeypairFromHash(hash)
+  None.
 
-Creates public and private keys with provided hash using Sodium (NaCl).
+- **Returns**
 
-Parameters:
+  A new, randomly generated passphrase, string.
 
-* `hash` — SHA-256 hash of passPhase to generate key pair. You can use [createHashFromPassPhrase](#createHashFromPassPhrasepassPhrase) to derive `hash`.
+- **Example**
 
-Returns:
+  ```js
+  import { createNewPassphrase } from 'adamant-api'
 
-* `publicKey` of key pair
-* `privateKey` of key pair
+  const passphrase = createNewPassphrase()
+  console.log(passphrase) // 'apple banana...'
+  ```
 
-## createHashFromPassPhrase(passPhrase)
+## `makeKeypairFromHash()`
 
-Creates SHA-256 hash from provided passPhrase.
+Creates a pair of public and private keys from the provided hash, using Sodium (NaCl).
 
-Parameters:
+- **Typing**
 
-* `passPhrase` — 12 words Mnemonic passPhrase to generate hash, string
+  ```ts
+  function makeKeypairFromHash(hash: Buffer): {
+    publicKey: Buffer,
+    privateKey: Buffer
+  };
+  ```
 
-Returns: generated `hash` object using `crypto` library
+- **Parameters**
 
-## createKeypairFromPassPhrase(passPhrase)
+  * `hash` — SHA-256 hash of passphrase, used to generate key pair. Use [`createHashFromPassphrase`](#createHashFromPassphrase) to obtain `hash`.
 
-Creates public and private keys with provided passPhrase using Sodium (NaCl).
+- **Returns**
 
-Parameters:
+  An object containing `publicKey` and `privateKey` of the key pair.
 
-* `passPhrase` — 12 words Mnemonic passPhrase to generate key pair, string
+- **Example**
 
-Returns:
+  ```js
+  import { createHashFromPassphrase, makeKeypairFromHash } from 'adamant-api'
 
-* `publicKey` of key pair
-* `privateKey` of key pair
+  const hash = createHashFromPassphrase('apple banana...')
+  const keypair = makeKeypairFromHash(hash)
 
-Example:
+  console.log('The key pair:')
+  console.log(keypair)
+  ```
 
-``` js
-let keyPair;
-try {
-  keyPair = keys.createKeypairFromPassPhrase(config.passPhrase);
-} catch (e) {
-  console.log(`Invalid passPhrase. Error: ` + e);
-}
-```
+## `createHashFromPassphrase()`
 
-## createAddressFromPublicKey(publicKey)
+Generates an SHA-256 hash from a given passphrase.
 
-Derives ADAMANT address from provided publicKey.
+- **Typing**
 
-Parameters:
+  ```ts
+  function createHashFromPassphrase(passphrase: string): Buffer;
+  ```
 
-* `publicKey` — account's publicKey
+- **Parameters**
 
-Returns: ADAMANT address, string
+  * `passphrase` — A 12-word mnemonic passphrase, string.
 
-Example:
+- **Returns**
 
-``` js
-const address = keys.createAddressFromPublicKey(keysPair.publicKey);
-```
+  The generated `hash` using the [`crypto`](https://nodejs.org/api/crypto.html) library, Buffer.
+
+- **Example**
+
+  ```js
+  import { createNewPassphrase, createHashFromPassphrase } from 'adamant-api'
+
+  const passphrase = createNewPassphrase()
+  const hash = createHashFromPassphrase(passphrase)
+
+  console.log(`hash: ${hash.toString('hex')}`)
+  ```
+
+## `createKeypairFromPassphrase()`
+
+Creates public and private keys based on a provided passphrase using Sodium (NaCl).
+
+- **Typing**
+
+  ```ts
+  function createKeypairFromPassphrase(passphrase: string): {
+    publicKey: string,
+    privateKey: string
+  };
+  ```
+
+- **Parameters**
+
+  * `passphrase` — A 12-word mnemonic passphrase, string.
+
+- **Returns**
+
+  An object containing the `publicKey` and `privateKey` of the key pair.
+
+- **Example**
+
+  ```js
+  import { createKeypairFromPassphrase } from 'adamant-api'
+
+  let keyPair
+
+  try {
+    keyPair = createKeypairFromPassphrase(process.env.PASSPHRASE)
+  } catch (error) {
+    console.log(`❌ Invalid passphrase. Error: ${error}`)
+    process.exit(-1)
+  }
+
+  console.log('✅ The given passphrase is valid')
+  ```
+
+## `createAddressFromPublicKey()`
+
+Derives an ADAMANT address from the given public key.
+
+- **Typing**
+
+  ```ts
+  function createAddressFromPublicKey(publicKey: Buffer | string): `U${string}`;
+  ```
+
+- **Parameters**
+
+  * `publicKey` — The public key of an account.
+
+- **Returns**
+
+  The derived ADAMANT address, string in format `U123...`.
+
+- **Example**
+
+  ```js
+  import { createKeypairFromPassphrase, createAddressFromPublicKey } from 'adamant-api'
+
+  const { publicKey } = createKeypairFromPassphrase(process.env.PASSPHRASE)
+  const address = keys.createAddressFromPublicKey(publicKey)
+
+  console.log(`Your ADAMANT address: ${address}`)
+  ```

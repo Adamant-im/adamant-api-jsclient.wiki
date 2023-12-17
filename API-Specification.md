@@ -1,288 +1,1143 @@
-The library allows to send and retrieve transactions/messages, and get other data from blockchain.
+## `get`
 
-* [get](#get)
-* [getPublicKey](#getPublicKey)
-* [sendTokens](#sendTokens)
-* [sendMessage](#sendMessage)
-* [newDelegate](#newDelegate)
-* [voteForDelegate](#voteForDelegate)
+Performs a GET request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
 
-Methods return [formatted request results](#formatted-request-results).
+- **Typing**
 
-## get
+  ```ts
+  function get(endpoint: string, params: unknown): Promise<unknown>;
+  ```
 
-Performs GET-request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
+- **Parameters**
 
-Format:
+  - `endpoint` — Node's endpoint, e.g., `accounts/getPublicKey`.
+  - `params` — Endpoint parameters object, [filters and options][filters].
 
-`get(endpoint, params, maxRetries)`
+- **Returns**
 
-Parameters:
+  Promise of [formatted request results](#formatted-request-results).
 
-* `endpoint` — node's endpoint, f. e., `accounts/getPublicKey`
-* `params` — endpoint parameters object, [filters and options][filters]
-* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 3.
+- **Example**
 
-Returns:
+  ```js
+  const publicKey = await api.get('accounts/getPublicKey', {
+    address: 'U6386412615727665758',
+  });
+  ```
 
-Promise of [formatted request results](#formatted-request-results).
+## `post`
 
-Example:
+Performs a POST request to ADAMANT blockchain [endpoints](https://github.com/Adamant-im/adamant/wiki/API-Specification).
 
-`get('accounts/getPublicKey', { address: 'U6386412615727665758' })`
+- **Typing**
 
-## getPublicKey
+  ```ts
+  function post(endpoint: string, params: unknown): Promise<unknown>;
+  ```
 
-To get account's public key, you can use [get](#get), but getPublicKey() method is more convenient in many cases, and it caches public keys.
+- **Parameters**
 
-Format:
+  - `endpoint` — Node's endpoint, e.g., `accounts/getPublicKey`.
+  - `params` — Endpoint parameters object.
 
-`getPublicKey(address)`
+- **Returns**
 
-Parameters:
+  Promise of [formatted request results](#formatted-request-results).
 
-* `address` — ADAMANT address
+- **Example**
 
-Returns:
+  ```js
+  // ...
+  const transaction = createDelegateTransaction({
+    keyPair,
+    username: 'delegate_name',
+  });
 
-Promise of public key, string. If unable to get public key for any reason, `false`.
+  const response = await api.post('delegates', transaction);
+  ```
 
-Example:
+## `getPublicKey`
 
-`getPublicKey('U6386412615727665758')`
+Convenient method for retrieving an account's public key, caching the results.
 
-## sendTokens
+- **Typing**
 
-Creates [Token Transfer](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-0-token-transfer-transaction) transaction, signs it, and broadcasts to ADAMANT network.
+  ```ts
+  function getPublicKey(address: string): Promise<string>;
+  ```
 
-Format:
+- **Parameters**
 
-`sendTokens(passPhrase, address, amount, isAmountInADM = true, maxRetries)`
+  - `address` — ADAMANT address.
 
-Parameters:
+- **Returns**
 
-* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `addressOrPublicKey` — recipient's ADAMANT address (preferred) or public key. If you'll pass public key, the library will derive address from it.
-* `amount` — amount to send, number or string
-* `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
-* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+  Promise of public key, string. Returns `empty string` if unable to retrieve the public key.
 
-Returns:
+- **Example**
 
-Promise of [formatted request results](#formatted-request-results).
+  ```js
+  const publicKey = await api.getPublicKey('U6386412615727665758');
+  ```
 
-Example:
+## `sendTokens`
 
-`sendTokens('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '10.09876543')`
+Creates and broadcasts a Token Transfer transaction to the ADAMANT network.
 
-## sendMessage
+- **Typing**
 
-Encrypts a message, creates Message transaction, signs it, and broadcasts to ADAMANT network. Supports Basic, Rich and Signal [Message Types](https://github.com/Adamant-im/adamant/wiki/Message-Types#message-types). Along with sending a message, you can transfer ADM tokens in one transaction.
+  ```ts
+  function sendTokens(
+    passphrase: string,
+    addressOrPublicKey: string,
+    amount: number,
+    isAmountInADM: boolean = true
+  ): Promise<unknown>;
+  ```
 
-Format:
+- **Parameters**
 
-`sendMessage(passPhrase, address, message, message_type = 'basic', amount, isAmountInADM = true, maxRetries)`
+  - `passphrase` — Sender's passphrase, used to derive the sender's address.
+  - `addressOrPublicKey` — Recipient's ADAMANT address or public key. If a public key is provided, the address is derived from it.
+  - `amount` — Amount to send, in number format.
+  - `isAmountInADM` — Set to `false` if the amount is in SATs (10^-8 ADM).
 
-Parameters:
+- **Returns**
 
-* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `addressOrPublicKey` — recipient's ADAMANT address or public key. Using public key is faster, as the library wouldn't request it from the network. Though it caches public keys, and next request with address will be processed as fast as with public key.
-* `message` — message plain text in case of basic message. Stringified JSON in case of rich or signal messages. The library will encrypt a message.
-* `message_type` — type of message: basic, rich, or signal
-* `amount` — amount of ADM tokens to send with a message, number or string. If amount is set, `message` field will be used as a comment for ADM transfer of basic message.
-* `isAmountInADM` — set `true`, if amount specified in ADM (default), or `false`, if in sats (10^-8 ADM)
-* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+  Promise of [formatted request results](#formatted-request-results).
 
-Returns:
+- **Example**
 
-Promise of [formatted request results](#formatted-request-results).
+  ```js
+  const transaction = await api.sendTokens(
+    'apple banana...',
+    'U12345678934',
+    10.09876543
+  );
+  ```
 
-Example of basic message:
+## `sendMessage`
 
-`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'Hi, Joe Doe!')`
+Encrypts and sends a message via a transaction on the ADAMANT network, optionally transferring ADM tokens.
 
-Example of token transfer with a comment:
+- **Typing**
 
-`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', 'It is a comment for a transfer', 'basic', '10.09876543')`
+  ```ts
+  function sendMessage(
+    passphrase: string,
+    addressOrPublicKey: string,
+    message: string,
+    type = MessageType.Chat,
+    amount?: number,
+    isAmountInADM?: boolean = true
+  ): Promise<unknown>;
+  ```
 
-Example of rich message for Ether in-chat transfer:
+- **Parameters**
 
-`sendMessage('only ladder great same figure click organ metal main tide expand protect', 'U6386412615727665758', '{"type":"eth_transaction","amount":"0.002","hash":"0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb","comments":"I like to send it, send it"}')`
+  - `passphrase` — Sender's passphrase, used to derive the sender's address.
+  - `addressOrPublicKey` — Recipient's ADAMANT address or public key.
+  - `message` — Message text (plain text for basic messages, stringified JSON for rich or signal messages).
+  - `messageType` — Type of the message: `1` (basic chat message), `2` (Rich message), or `3` (Signal message).
+  - `amount` — Amount of ADM tokens to send with the message, in number format.
+  - `isAmountInADM` — Set to `false` if the amount is in SATs (10^-8 ADM).
 
-## newDelegate
+- **Returns**
 
-Registers user account as delegate
+  Promise of [formatted request results](#formatted-request-results).
 
-Format:
+- **Examples**
 
-`newDelegate(passPhrase, username, maxRetries = 4)`
+  Basic message:
 
-Parameters:
+  ```js
+  api.sendMessage('apple banana...', 'U6386412615727665758', 'Hi, Joe Doe!');
+  ```
 
-* `passPhrase` — account's passPhrase.
-* `username` — Delegate name you want to register with. It must be unique in ADAMANT blockchain. It should not be similar to ADAMANT address. Delegate name can only contain alphanumeric characters and symbols `!@$&_`.
-* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+  Token transfer with a comment:
 
-Returns:
+  ```js
+  import {MessageType} from 'adamant-api';
+  import {api} from './api.js';
 
-Promise of [formatted request results](#formatted-request-results).
+  api.sendMessage(
+    'apple banana...',
+    'U6386412615727665758',
+    'Here is a comment for a transfer',
+    MessageType.Chat,
+    10.09876543
+  );
+  ```
 
-Example of creating delegate:
+  Rich message for Ether in-chat transfer:
 
-```js
-newDelegate('only ladder great same figure click organ metal main tide expand protect', 'delegate_name')
-```
+  ```js
+  const message = JSON.stringify({
+    type: 'eth_transaction',
+    amount: '0.002',
+    hash: '0xfa46d2b3c99878f1f9863fcbdb0bc27d220d7065c6528543cbb83ced84487deb',
+    comments: 'I like to send it, send it',
+  });
 
-## voteForDelegate
+  api.sendMessage(
+    'apple banana...',
+    'U6386412615727665758',
+    richMessage,
+    MessageType.Rich
+  );
+  ```
 
-Creates [Vote For Delegate](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-3-vote-for-delegate-transaction) transaction, signs it, and broadcasts to ADAMANT network.
+## `newDelegate`
 
-Format:
+Registers a user account as a delegate in the ADAMANT network.
 
-`voteForDelegate(passPhrase, votes, maxRetries = 4)`
+- **Typing**
 
-Parameters:
+  ```ts
+  function newDelegate(passphrase: string, username: string): Promise<unknown>;
+  ```
 
-* `passPhrase` — senders's passPhrase. Sender's address will be derived from it.
-* `votes` — PublicKeys, ADM addresses and delegate names for upvote and downvote. For upvote, add leading `+` to delegate's vote. For downvote, add leading `-` to delegate's vote. It would be more efficient to pass publicKey, otherwise the api will make additional queries.
-* `maxRetries` — how much re-tries to process a request, total tries is maxRetries+1. Before every re-try, the library performs new Heath Check and gets a new active node. Default is 4.
+- **Parameters**
 
-Returns:
+  - `passphrase` — Account's passphrase.
+  - `username` — Desired delegate name, unique within the ADAMANT blockchain. Should not resemble an ADAMANT address. Can contain alphanumeric characters and symbols `!@$&_`.
 
-Promise of [formatted request results](#formatted-request-results).
+- **Returns**
 
-Example:
+  Promise of [formatted request results](#formatted-request-results).
 
-```js
-voteForDelegate('only ladder great same figure click organ metal main tide expand protect', [
-  '+lynx',
-  '+U777355171330060015',
-  '-a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34'
-])
-```
+- **Example**
 
-## Formatted request results
+  ```js
+  const response = await api.newDelegate('apple banana...', 'delegate_name');
+  ```
 
-Get and send requests return an object with keys:
+## `voteForDelegate`
 
-* `success` — if http request was successful, and a node replied with success, `true`. Otherwise, `false`.
-* `data` — if http request was successful, contains node's reply. Otherwise, it's `undefined`.
-* `details` — additional information of http request
-* `errorMessage` — if `success` is `false`, contains an error message. Error message starts with `Node's reply:` when http request was successful, but a node haven't processed it (`data.success` is `false`). If `success` is `true`, `errorMessage` is `undefined`.
+Creates and broadcasts a Vote For Delegate transaction in the ADAMANT network.
 
-Node's reply `data` is an object returned by [endpoint](https://github.com/Adamant-im/adamant/wiki/API-Specification). Example:
+- **Typing**
 
-``` json
-{
-  "success": true,
-  "nodeTimestamp": 58665858,
-  "account": {
-    "address": "U777355171330060015",
-    "unconfirmedBalance": "4509718944753",
-    "balance": "4509718944753",
-    "publicKey": "a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34",
-    "unconfirmedSignature": 0,
-    "secondSignature": 0,
-    "secondPublicKey": null,
-    "multisignatures": [],
-    "u_multisignatures": []
-  }
-}
-```
+  ```ts
+  function voteForDelegate(
+    passphrase: string,
+    votes: Array<string>
+  ): Promise<unknown>;
+  ```
 
-Http request `details` object includes:
+- **Parameters**
 
-* `status` — http code of request
-* `statusText` — http status description
-* `error` — http response error info
-* `message` — additional error info, if available
-* `response` — full http response
+  - `passphrase` — Sender's passphrase, used to derive the sender's address.
+  - `votes` — Array of votes. Use `+` prefix for upvotes and `-` for downvotes. Public keys, ADM addresses, or delegate names can be used. Using public keys is more efficient to avoid additional queries.
 
-Example of successful response results:
+- **Returns**
 
-``` json
-{
-  "success": true,
-  "data": {
+  Promise of [formatted request results](#formatted-request-results).
+
+- **Example**
+
+  ```js
+  const response = await api.voteForDelegate('apple banana...', [
+    '+lynx',
+    '+U777355171330060015',
+    '-a9407418dafb3c8aeee28f3263fd55bae0f528a5697a9df0e77e6568b19dfe34',
+  ]);
+  ```
+
+## `getAccountInfo`
+
+Retrieves account information by ADAMANT address or Public Key.
+
+- **Typing**
+
+  ```ts
+  function getAccountInfo(
+    options: AddressOrPublicKeyObject
+  ): Promise<AdamantApiResult<GetAccountInfoResponseDto>>;
+  ```
+
+- **Parameters**
+
+  - `options` — Object containing ADAMANT address or public key.
+
+- **Returns**
+
+  Promise with account information.
+
+- **Example**
+
+  ```js
+  const accountInfo = await getAccountInfo({address: 'U1234567890'});
+  ```
+
+## `getAccountBalance`
+
+Gets the account balance.
+
+- **Typing**
+
+  ```ts
+  function getAccountBalance(
+    address: string
+  ): Promise<GetAccountBalanceResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `address` — ADAMANT address for balance inquiry.
+
+- **Returns**
+
+  Promise with account balance information.
+
+- **Example**
+
+  ```js
+  const balance = await getAccountBalance('U1234567890');
+  ```
+
+## `getBlock`
+
+Retrieves block information by ID.
+
+- **Typing**
+
+  ```ts
+  function getBlock(id: string): Promise<GetBlockInfoResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `id` — Block ID.
+
+- **Returns**
+
+  Promise with block information.
+
+- **Example**
+
+  ```js
+  const blockInfo = await getBlock('Block_ID');
+  ```
+
+## `getBlocks`
+
+Gets a list of blocks.
+
+- **Typing**
+
+  ```ts
+  function getBlocks(options?: GetBlocksOptions): Promise<GetBlocksResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `options` — Optional parameters for block query.
+
+- **Returns**
+
+  Promise with a list of blocks.
+
+- **Example**
+
+  ```js
+  const blocks = await getBlocks(options);
+  ```
+
+## `getChats`
+
+Retrieves a list of chatrooms for an address.
+
+- **Typing**
+
+  ```ts
+  function getChats(
+    address: string,
+    options?: TransactionQuery<ChatroomsOptions>
+  ): Promise<GetChatRoomsResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `address` — ADAMANT address.
+  - `options` — Optional chatroom query parameters.
+
+- **Returns**
+
+  Promise with a list of chatrooms.
+
+- **Example**
+
+  ```js
+  const chats = await getChats('U1234567890', options);
+  ```
+
+## `getChatMessages`
+
+Gets messages between two accounts.
+
+- **Typing**
+
+  ```ts
+  function getChatMessages(
+    address1: string,
+    address2: string,
+    query?: TransactionQuery<ChatroomsOptions>
+  ): Promise<GetChatMessagesResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `address1` — First ADAMANT address.
+  - `address2` — Second ADAMANT address.
+  - `query` — Optional query parameters.
+
+- **Returns**
+
+  Promise with chat messages between two accounts.
+
+- **Example**
+
+  ```js
+  const messages = await getChatMessages('U1234567890', 'U0987654321', query);
+  ```
+
+## `getDelegates`
+
+Retrieves a list of registered ADAMANT delegates.
+
+- **Typing**
+
+  ```ts
+  function getDelegates(
+    options: GetDelegatesOptions
+  ): Promise<GetDelegatesResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `options` — Options for delegate query.
+
+- **Returns**
+
+  Promise with a list of delegates.
+
+- **Example**
+
+  ```js
+  const delegates = await getDelegates(options);
+  ```
+
+## `getDelegate`
+
+Gets delegate information by `username` or `publicKey`.
+
+- **Typing**
+
+  ```ts
+  function getDelegate(
+    options: UsernameOrPublicKeyObject
+  ): Promise<GetDelegateResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `options` — Object containing either a delegate `username` or `publicKey`.
+
+- **Returns**
+
+  Promise with delegate information.
+
+- **Example**
+
+  ```js
+  const delegateInfo = await getDelegate({username: 'delegate_username'});
+  ```
+
+## `searchDelegates`
+
+Searches delegates by `username`.
+
+- **Typing**
+
+  ```ts
+  function searchDelegates(q: string): Promise<SearchDelegateResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `q` — Delegate username query.
+
+- **Returns**
+
+  Promise with search results for delegates.
+
+- **Example**
+
+  ```js
+  const searchResults = await searchDelegates('usernameQuery');
+  ```
+
+## `getDelegatesCount`
+
+Gets the total count of delegates.
+
+- **Typing**
+
+  ```ts
+  function getDelegatesCount(): Promise<GetDelegatesCountResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the total count of delegates.
+
+- **Example**
+
+  ```js
+  const delegatesCount = await getDelegatesCount();
+  ```
+
+## `getDelegateStats`
+
+Gets forging activity of a delegate.
+
+- **Typing**
+
+  ```ts
+  function getDelegateStats(
+    generatorPublicKey: string
+  ): Promise<GetDelegateStatsResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `generatorPublicKey` — Delegate's public key.
+
+- **Returns**
+
+  Promise with delegate's forging statistics.
+
+- **Example**
+
+  ```js
+  const delegateStats = await getDelegateStats(
+    '134a5de88c7da1ec71e75b5250d24168c6c6e3965ff16bd71497bd015d40ea6a'
+  );
+  ```
+
+## `getNextForgers`
+
+Returns a list of next forgers.
+
+- **Typing**
+
+  ```ts
+  function getNextForgers(limit?: number): Promise<GetNextForgersResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `limit` — Optional count to retrieve.
+
+- **Returns**
+
+  Promise with a list of next forgers.
+
+- **Example**
+
+  ```js
+  const nextForgers = await getNextForgers(10);
+  ```
+
+## `getVoters`
+
+Gets a list of a delegate's voters.
+
+- **Typing**
+
+  ```ts
+  function getVoters(publicKey: string): Promise<GetVotersResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `publicKey` — Delegate's public key.
+
+- **Returns**
+
+  Promise with a list of voters for the specified delegate.
+
+- **Example**
+
+  ```js
+  const voters = await getVoters(
+    'ec48de9b438ae9f12e271ba28d56eb0b3f3bba7b120df7685eddda97c9f79160'
+  );
+  ```
+
+## `getVoteData`
+
+Retrieves current votes of a specific ADAMANT account.
+
+- **Typing**
+
+  ```ts
+  function getVoteData(address: string): Promise<GetAccountVotesResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `address` — Address of the account to get vote data.
+
+- **Returns**
+
+  Promise with the account's current votes.
+
+- **Example**
+
+  ```js
+  const voteData = await getVoteData('U1234567890');
+  ```
+
+  ## `getPeers`
+
+Retrieves a list of connected peer nodes.
+
+- **Typing**
+
+  ```ts
+  function getPeers(): Promise<GetPeersResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with a list of connected peers.
+
+- **Example**
+
+  ```js
+  const peers = await getPeers();
+  ```
+
+## `getLoadingStatus`
+
+Gets the loading status of the node.
+
+- **Typing**
+
+  ```ts
+  function getLoadingStatus(): Promise<GetLoadingStatusResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the loading status.
+
+- **Example**
+
+  ```js
+  const loadingStatus = await getLoadingStatus();
+  ```
+
+## `getSyncStatus`
+
+Provides information on the node's sync process with other peers.
+
+- **Typing**
+
+  ```ts
+  function getSyncStatus(): Promise<GetSyncStatusResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with sync status.
+
+- **Example**
+
+  ```js
+  const syncStatus = await getSyncStatus();
+  ```
+
+## `getPingStatus`
+
+Checks if the connected node is alive.
+
+- **Typing**
+
+  ```ts
+  function getPingStatus(): Promise<GetPingStatusResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the ping status.
+
+- **Example**
+
+  ```js
+  const pingStatus = await getPingStatus();
+  ```
+
+## `getNodeVersion`
+
+Gets the software version of the node.
+
+- **Typing**
+
+  ```ts
+  function getNodeVersion(): Promise<GetNodeVersionResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the node's software version.
+
+- **Example**
+
+  ```js
+  const nodeVersion = await getNodeVersion();
+  ```
+
+## `getBroadhash`
+
+Retrieves the broadhash, an aggregated rolling hash of the past five blocks.
+
+- **Typing**
+
+  ```ts
+  function getBroadhash(): Promise<GetBroadhashResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the broadhash.
+
+- **Example**
+
+  ```js
+  const broadhash = await getBroadhash();
+  ```
+
+## `getEpoch`
+
+Returns the start time of the blockchain epoch.
+
+- **Typing**
+
+  ```ts
+  function getEpoch(): Promise<GetEpochResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the epoch start time.
+
+- **Example**
+
+  ```js
+  const epoch = await getEpoch();
+  ```
+
+## `getHeight`
+
+Retrieves the current blockchain height of the node.
+
+- **Typing**
+
+  ```ts
+  function getHeight(): Promise<GetHeightResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the current blockchain height.
+
+- **Example**
+
+  ```js
+  const height = await getHeight();
+  ```
+
+## `getFee`
+
+Returns the current fee value for `type 0` transactions (token transfers).
+
+- **Typing**
+
+  ```ts
+  function getFee(): Promise<GetTokenTransferFeeResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the current fee for token transfers.
+
+- **Example**
+
+  ```js
+  const fee = await getFee();
+  ```
+
+## `getFees`
+
+Provides current fee values for different transaction types.
+
+- **Typing**
+
+  ```ts
+  function getFees(): Promise<GetTransactionTypesFeesResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the current fee values for various transaction types.
+
+- **Example**
+
+  ```js
+  const fees = await getFees();
+  ```
+
+## `getNethash`
+
+Retrieves the nethash, identifying the Mainnet or Testnet the node connects to.
+
+- **Typing**
+
+  ```ts
+  function getNethash(): Promise<GetNethashResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the nethash.
+
+- **Example**
+
+  ```js
+  const nethash = await getNethash();
+  ```
+
+## `getMilestone`
+
+Returns the current slot height, determining the reward for forging a block.
+
+- **Typing**
+
+  ```ts
+  function getMilestone(): Promise<GetMilestoneResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the current slot height.
+
+- **Example**
+
+  ```js
+  const milestone = await getMilestone();
+  ```
+
+## `getReward`
+
+Provides the reward amount a delegate gets for forging a block.
+
+- **Typing**
+
+  ```ts
+  function getReward(): Promise<GetRewardResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the block forging reward.
+
+- **Example**
+
+  ```js
+  const reward = await getReward();
+  ```
+
+## `getSupply`
+
+Returns the total current supply of ADM tokens in the network.
+
+- **Typing**
+
+  ```ts
+  function getSupply(): Promise<GetTokensTotalSupplyResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the total current ADM token supply.
+
+- **Example**
+
+  ```js
+  const supply = await getSupply();
+  ```
+
+## `getStatus`
+
+Retrieves blockchain network information in a single request.
+
+- **Typing**
+
+  ```ts
+  function getStatus(): Promise<GetNetworkInfoResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with blockchain network information.
+
+- **Example**
+
+  ```js
+  const status = await getStatus();
+  ```
+
+## `getNodeStatus`
+
+Returns both ADAMANT blockchain network and Node information in one request.
+
+- **Typing**
+
+  ```ts
+  function getNodeStatus(): Promise<GetNodeStatusResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with ADAMANT blockchain network and Node information.
+
+- **Example**
+
+  ```js
+  const nodeStatus = await getNodeStatus();
+  ```
+
+## `getTransactions`
+
+Returns a list of transactions based on provided query options.
+
+- **Typing**
+
+  ```ts
+  function getTransactions(
+    options?: TransactionQuery<TransactionsOptions>
+  ): Promise<GetTransactionsResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `options` — Optional transaction query parameters.
+
+- **Returns**
+
+  Promise with a list of transactions.
+
+- **Example**
+
+  ```js
+  const transactions = await getTransactions(options);
+  ```
+
+## `getTransaction`
+
+Retrieves a transaction by its ID.
+
+- **Typing**
+
+  ```ts
+  function getTransaction(
+    id: number,
+    options?: TransactionQuery<TransactionsOptions>
+  ): Promise<GetTransactionByIdResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `id` — Transaction ID.
+  - `options` — Optional transaction query parameters.
+
+- **Returns**
+
+  Promise with the transaction information.
+
+- **Example**
+
+  ```js
+  const transaction = await getTransaction(transactionId, options);
+  ```
+
+## `getTransactionsCount`
+
+Gets the count of confirmed, unconfirmed, and queued transactions.
+
+- **Typing**
+
+  ```ts
+  function getTransactionsCount(): Promise<GetTransactionsCountResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the counts of different types of transactions.
+
+- **Example**
+
+  ```js
+  const transactionsCount = await getTransactionsCount();
+  ```
+
+## `getQueuedTransactions`
+
+Retrieves the count of queued transactions.
+
+- **Typing**
+
+  ```ts
+  function getQueuedTransactions(): Promise<GetQueuedTransactionsResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with the count of queued transactions.
+
+- **Example**
+
+  ```js
+  const queuedTransactions = await getQueuedTransactions();
+  ```
+
+## `getQueuedTransaction`
+
+Retrieves a specific queued transaction by its ID.
+
+- **Typing**
+
+  ```ts
+  function getQueuedTransaction(
+    id: number
+  ): Promise<GetQueuedTransactionsResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `id` — Queued transaction ID.
+
+- **Returns**
+
+  Promise with the queued transaction information.
+
+- **Example**
+
+  ```js
+  const queuedTransaction = await getQueuedTransaction(transactionId);
+  ```
+
+## `getUnconfirmedTransactions`
+
+Retrieves unconfirmed transactions.
+
+- **Typing**
+
+  ```ts
+  function getUnconfirmedTransactions(): Promise<GetUnconfirmedTransactionsResponseDto>;
+  ```
+
+- **Returns**
+
+  Promise with a list of unconfirmed transactions.
+
+- **Example**
+
+  ```js
+  const unconfirmedTransactions = await getUnconfirmedTransactions();
+  ```
+
+## `getUnconfirmedTransaction`
+
+Gets a specific unconfirmed transaction by its ID.
+
+- **Typing**
+
+  ```ts
+  function getUnconfirmedTransaction(
+    id: number
+  ): Promise<GetUnconfirmedTransactionByIdResponseDto>;
+  ```
+
+- **Parameters**
+
+  - `id` — Unconfirmed transaction ID.
+
+- **Returns**
+
+  Promise with the unconfirmed transaction information.
+
+- **Example**
+
+  ```js
+  const unconfirmedTransaction = await getUnconfirmedTransaction(transactionId);
+  ```
+
+## Formatted Request Results
+
+Definition of the result object structure for the `get` and `post` requests.
+
+- **Typing**
+
+  ```ts
+  type AdamantApiResult<T> =
+    | (Omit<T, 'success'> & {success: true})
+    | {
+        success: false;
+        errorMessage: string;
+      };
+  ```
+
+- **Structure**
+
+  - `success` — `true` if the HTTP request was successful and the node replied with success; otherwise `false`.
+  - `data` — Contains the node's reply if the HTTP request was successful; otherwise `undefined`.
+  - `errorMessage` — Contains an error message if `success` is `false`. If `success` is `true`, `errorMessage` is `undefined`.
+
+- **Examples**
+
+  ```js
+  // Successful response
+  {
     "success": true,
-    "nodeTimestamp": 117734677,
-    "delegate": {
-      "username": "noisy_pool",
-      "address": "U17540241492452900105",
-      "publicKey": "677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
-      "vote": "197161968259285",
-      "votesWeight": "68008019722789",
-      "producedblocks": 135519,
-      "missedblocks": 876,
-      "rate": 71,
-      "rank": 71,
-      "approval": 0.64,
-      "productivity": 99.36
-    }
-  },
-  "details": {
-    "status": 200,
-    "statusText": "OK",
-    "response": {
-      "status": 200,
-      "statusText": "OK",
-      "headers": [Object],
-      "config": [Object],
-      "request": [ClientRequest],
-      "data": [Object]
+    "data": {
+      // ... node's reply data
     }
   }
-}
-```
+  ```
 
-Successful http request, but a node haven't processed it:
-
-``` json
-{
-  "success": false,
-  "data": {
+  ```js
+  // Node processed request, but with an error
+  {
     "success": false,
-    "nodeTimestamp": 117734954,
-    "error": "Delegate not found"
-  },
-  "errorMessage": "Node's reply: Delegate not found",
-  "details": {
-    "status": 200,
-    "statusText": "OK",
-    "response": {
-      "status": 200,
-      "statusText": "OK",
-      "headers": [Object],
-      "config": [Object],
-      "request": [ClientRequest],
-      "data": [Object]
-    }
+    "data": {
+      "success": false,
+      // ... error details
+    },
+    "errorMessage": "Node's reply: <error message>"
   }
-}
-```
+  ```
 
-Unsuccessful http request:
-
-``` json
-{
-  "success": false,
-  "data": undefined,
-  "errorMessage": "Error: Request failed with status code 404. Message: Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
-  "details": {
-    "status": 404,
-    "statusText": "Not Found",
-    "error": "Error: Request failed with status code 404",
-    "message": "Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641",
-    "response": {
-      "status": 404,
-      "statusText": "Not Found",
-      "headers": [Object],
-      "config": [Object],
-      "request": [ClientRequest],
-      "data": "Cannot GET /api/delegates1/get?publicKey=677c6db63548c99674fed0571da522a6a9569d0c1da9669734a3625645519641\n"
-    }
+  ```js
+  // Unsuccessful HTTP request
+  {
+    "success": false,
+    "data": undefined,
+    "errorMessage": "Error: Request failed with status code <code>. Message: <error message>"
   }
-}
-```
+  ```
 
 [filters]: https://github.com/Adamant-im/adamant/wiki/Transactions-Query-Language

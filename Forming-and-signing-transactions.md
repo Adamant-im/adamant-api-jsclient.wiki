@@ -1,8 +1,12 @@
-> todo: add link to "websocket connections" page and link API methods 
+> todo: add link to "websocket connections" page and link API methods
 
-Allows to create and sign transactions, which you can then broadcast to ADAMANT network:
+The following methods allow to create and sign transactions, which you can then broadcast to ADAMANT network:
 
-* [createTransaction](#createtransactiontype-data)
+* [createSendTransaction](#createsendtransaction)
+* [createStateTransaction](#createstatetransaction)
+* [createChatTransaction](#createchattransaction)
+* [createDelegateTransaction](#createdelegatetransaction)
+* [createVoteTransaction](#createvotetransaction)
 
 Further reading:
 

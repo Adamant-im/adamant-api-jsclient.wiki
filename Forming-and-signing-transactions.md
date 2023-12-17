@@ -1,18 +1,18 @@
-> todo: add link to "websocket connections" page and link API methods
+> todo: add link to "websocket connections" page
 
 The following methods allow to create and sign transactions, which you can then broadcast to ADAMANT network:
 
-* [createSendTransaction](#createsendtransaction)
-* [createStateTransaction](#createstatetransaction)
-* [createChatTransaction](#createchattransaction)
-* [createDelegateTransaction](#createdelegatetransaction)
-* [createVoteTransaction](#createvotetransaction)
+- [createSendTransaction](#createsendtransaction)
+- [createStateTransaction](#createstatetransaction)
+- [createChatTransaction](#createchattransaction)
+- [createDelegateTransaction](#createdelegatetransaction)
+- [createVoteTransaction](#createvotetransaction)
 
 Further reading:
 
-* [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
-* [Transaction Types](https://github.com/Adamant-im/adamant/wiki/Transaction-Types)
-* [Signing Transactions](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions)
+- [AIP 10: General transaction structure for API calls](https://aips.adamant.im/AIPS/aip-10)
+- [Transaction Types](https://github.com/Adamant-im/adamant/wiki/Transaction-Types)
+- [Signing Transactions](https://github.com/Adamant-im/adamant/wiki/Signing-Transactions)
 
 ## `TransactionType`
 
@@ -38,24 +38,22 @@ Further reading:
 - **Example**
 
   ```ts
-  import { WebSocketClient, TransactionType } from 'adamant-api'
+  import {WebSocketClient, TransactionType} from 'adamant-api';
 
-  const ws = new WebSocketClient()
+  const ws = new WebSocketClient();
 
-  ws.on(TransactionType.SEND, (tx) => {
-    console.log('Got a Token Transfer!')
-  })
+  ws.on(TransactionType.SEND, tx => {
+    console.log('Got a Token Transfer!');
+  });
 
-  export { ws }
+  export {ws};
   ```
 
   _See WebSocket connections._
 
-
 ## `createSendTransaction()`
 
 Forms and signs transaction of type `0` ([Token Transfer Transaction](https://github.com/Adamant-im/adamant/wiki/Transaction-Types#type-0-token-transfer-transaction)) with a given data.
-
 
 - **Typing**
 
@@ -67,7 +65,7 @@ Forms and signs transaction of type `0` ([Token Transfer Transaction](https://gi
     };
     recipientId: string;
     amount: number;
-  }
+  };
 
   function createSendTransaction(data: SendTransactionData): {
     signature: string;
@@ -88,20 +86,23 @@ Forms and signs transaction of type `0` ([Token Transfer Transaction](https://gi
 - **Example**
 
   ```ts
-  import { createSendTransaction, createKeypairFromPassphrase } from 'adamant-api'
+  import {
+    createSendTransaction,
+    createKeypairFromPassphrase,
+  } from 'adamant-api';
 
-  const keyPair = createKeypairFromPassphrase('apple banana...')
+  const keyPair = createKeypairFromPassphrase('apple banana...');
 
   createSendTransaction({
     keyPair,
     recipientId: 'U123...',
-    amount: 1000000 // amount in SAT
-  })
+    amount: 1000000, // amount in SAT
+  });
   ```
 
   - **See**
 
-  adamant-api: [`sendTokens()`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+  adamant-api: [`sendTokens()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#sendtokens)
 
   ADAMANT Node API: [Token Transfer & Message transactions](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-token-transfer-transaction)
 
@@ -119,7 +120,7 @@ Forms and signs transaction of type `9` ([Store data in KVS Transaction](https:/
     };
     key: string;
     value: string;
-  }
+  };
 
   function createStateTransaction(data: StateTransactionData): {
     signature: string;
@@ -146,21 +147,23 @@ Forms and signs transaction of type `9` ([Store data in KVS Transaction](https:/
 - **Example**
 
   ```ts
-  import { createStateTransaction, createKeypairFromPassphrase } from 'adamant-api'
+  import {
+    createStateTransaction,
+    createKeypairFromPassphrase,
+  } from 'adamant-api';
 
-  const keyPair = createKeypairFromPassphrase('apple banana...')
+  const keyPair = createKeypairFromPassphrase('apple banana...');
 
   createStateTransaction({
     keyPair,
     key: 'hello',
-    value: 'world'
-  })
+    value: 'world',
+  });
   ```
 
 - **See**
 
   ADAMANT Node API: [Storing Data in KVS](https://github.com/Adamant-im/adamant/wiki/Storing-Data-in-KVS)
-
 
 ## `createChatTransaction()`
 
@@ -185,7 +188,7 @@ Forms and signs transaction of type `8` ([Chat Message Transaction](https://gith
     amount?: number;
     message: string;
     own_message: string;
-  }
+  };
 
   function createChatTransaction(data: ChatTransactionData): {
     signature: string;
@@ -215,26 +218,25 @@ Forms and signs transaction of type `8` ([Chat Message Transaction](https://gith
   import {
     createChatTransaction,
     createKeypairFromPassphrase,
-    MessageType
-  } from 'adamant-api'
+    MessageType,
+  } from 'adamant-api';
 
-  const keyPair = createKeypairFromPassphrase('apple banana...')
+  const keyPair = createKeypairFromPassphrase('apple banana...');
 
   createChatTransaction({
     keyPair,
     recipientId: 'U123...',
     message_type: MessageType.Chat,
     message: 'Hello, world!',
-    own_message: '1'
-  })
+    own_message: '1',
+  });
   ```
 
 - **See**
 
-  adamant-api: [`sendMessage()`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+  adamant-api: [`sendMessage()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#sendmessage)
 
   ADAMANT Node API: [Token Transfer & Message transactions](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-token-transfer-transaction)
-
 
 ## `createDelegateTransaction()`
 
@@ -249,7 +251,7 @@ Forms and signs transaction of type `2` ([Delegate Registration Transaction](htt
       privateKey: Buffer;
     };
     username: string;
-  }
+  };
 
   function createDelegateTransaction(data: DelegateTransactionData): {
     signature: string;
@@ -277,23 +279,22 @@ Forms and signs transaction of type `2` ([Delegate Registration Transaction](htt
   ```ts
   import {
     createDelegateTransaction,
-    createKeypairFromPassphrase
-  } from 'adamant-api'
+    createKeypairFromPassphrase,
+  } from 'adamant-api';
 
-  const keyPair = createKeypairFromPassphrase('apple banana...')
+  const keyPair = createKeypairFromPassphrase('apple banana...');
 
   createDelegateTransaction({
     keyPair,
-    username: 'my_unique_username'
-  })
+    username: 'my_unique_username',
+  });
   ```
 
 - **See**
 
-  adamant-api: [`newDelegate()`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+  adamant-api: [`newDelegate()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#newdelegate)
 
   ADAMANT Node API: [Register Delegate](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-delegate-transaction)
-
 
 ## `createVoteTransaction()`
 
@@ -308,7 +309,7 @@ Forms and signs transaction of type `3` ([Vote For Delegate Transaction](https:/
       privateKey: Buffer;
     };
     votes: string[];
-  }
+  };
 
   function createVoteTransaction(data: VoteTransactionData): {
     signature: string;
@@ -333,22 +334,22 @@ Forms and signs transaction of type `3` ([Vote For Delegate Transaction](https:/
   ```ts
   import {
     createVoteTransaction,
-    createKeypairFromPassphrase
-  } from 'adamant-api'
+    createKeypairFromPassphrase,
+  } from 'adamant-api';
 
-  const keyPair = createKeypairFromPassphrase('apple banana...')
+  const keyPair = createKeypairFromPassphrase('apple banana...');
 
   createVoteTransaction({
     keyPair,
     votes: [
       '+b3d0c0b99f64d0960324089eb678e90d8bcbb3dd8c73ee748e026f8b9a5b5468',
-      '-9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8'
-    ]
-  })
+      '-9ef1f6212ae871716cfa2d04e3dc5339e8fe75f89818be21ee1d75004983e2a8',
+    ],
+  });
   ```
 
 - **See**
 
-  adamant-api: [`voteForDelegate()`](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)
+  adamant-api: [`voteForDelegate()`](https://github.com/Adamant-im/adamant-api-jsclient/wiki/API-Specification#votefordelegate)
 
   ADAMANT Node API: [Register Vote for Delegate](https://github.com/Adamant-im/adamant/wiki/API-Specification#register-vote-for-delegate-transaction)

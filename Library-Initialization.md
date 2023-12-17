@@ -4,7 +4,7 @@ You can install the library using `npm` or any other NodeJS package manager. See
 npm install adamant-api
 ```
 
-Initialize the library, passing list of ADAMANT nodes and log object. It's better to initialize API library in a separate module `api.js`, and then refer to it.
+Initialize the library, passing list of ADAMANT nodes and log object. It's a good practice to initialize API library in a separate module `api.js`, and then refer to it.
 
 ``` js
 // api.js

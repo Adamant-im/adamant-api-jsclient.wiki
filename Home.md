@@ -8,6 +8,7 @@ ADAMANT JavaScript library API is convenient way to interact with ADAMANT blockc
 * [[Library Initialization]]
 * [[API Specification]]
 * [[Encrypting and Decrypting Messages]]
+* [[WebSocket Connections]]
 
 ## Additional features
 

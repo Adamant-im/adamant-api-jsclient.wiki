@@ -7,7 +7,7 @@ To get a transaction id using `adamant-api` you need to pass **signed** transact
 Example:
 
 ```js
-import {getTransactionId} from 'adamant-api';
+import { getTransactionId } from 'adamant-api';
 
 const id = getTransactionId({
   type: 8,

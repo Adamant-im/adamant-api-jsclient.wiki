@@ -1,6 +1,6 @@
 The algorithm for calculating id is described [here](https://github.com/Adamant-im/adamant/blob/95df4fc5d50f6ef3b7eeee0993ac64405777d7b9/logic/transaction.js#L212).
 
-## getTransactionId()
+## `getTransactionId()`
 
 To get a transaction id using `adamant-api` you need to pass **signed** transaction with signature to `getTransactionId()` function. This function will return the transaction id as a string.
 

@@ -1,5 +1,3 @@
-> todo: add link to "websocket connections" page
-
 The following methods allow to create and sign transactions, which you can then broadcast to ADAMANT network:
 
 - [createSendTransaction](#createsendtransaction)
@@ -49,7 +47,7 @@ Further reading:
   export {ws};
   ```
 
-  _See WebSocket connections._
+  _See [WebSocket connections](https://github.com/Adamant-im/adamant-api-jsclient/wiki/WebSocket-Connections)._
 
 ## `createSendTransaction()`
 

@@ -88,6 +88,7 @@ Example:
 ```js
 const ws = new WebSocketClient({admAddress: 'U1234567890', useFastest: true});
 ```
+
 ## `.catch()`
 
 Sets an error handler for all event handlers and disconnection errors.
@@ -138,6 +139,10 @@ Adds an event listener handler for connection.
   function onConnection(callback: ConnectionHandler): this;
   ```
 
+- **Parameters**
+
+  - `callback` — Function to be called on connection.
+
 - **Example**
 
   Log connected node to console:
@@ -158,6 +163,10 @@ Adds an event listener handler for reconnection. Note that node will never chang
   function onReconnection(callback: ConnectionHandler): this;
   ```
 
+- **Parameters**
+
+  - `callback` — Function to be called on reconnection.
+
 - **Example**
 
   Log new connected node to console:
@@ -176,6 +185,10 @@ Removes the handler from all types.
   ```ts
   function off(handler: SingleTransactionHandler): this;
   ```
+
+- **Parameters**
+
+  - `handler` — Function reference to remove from handlers.
 
 - **Example**
 

@@ -1,4 +1,4 @@
-To use websocket, you have to create a websocket client and connect it to the API instance:
+To use WebSocket, you have to create a WebSocket client and connect it to the API instance:
 
 ```js
 // socket.js
@@ -88,10 +88,9 @@ For example:
 ```js
 const ws = new WebSocketClient({admAddress: 'U1234567890', useFastest: true});
 ```
-
 ## `.catch()`
 
-Sets an error handler for all event handlers.
+Sets an error handler for all event handlers and disconnection errors.
 
 - **Typing**
 
@@ -101,12 +100,91 @@ Sets an error handler for all event handlers.
 
 - **Example**
 
+  Handling middleware error:
+
   ```js
   socket.onMessage(() => throw new Error('catch me'));
 
   socket.catch(error => {
     console.log(error); // Error: catch me
   });
+  ```
+
+  Handling disconnection error:
+
+  ```js
+  socket.catch(error => {
+    if (error.name === 'AdamantWsConnectionError') {
+      const errorMessages = {
+        connection_error: 'Connection error',
+        disconnection: 'Disconnected',
+      };
+
+      console.log(errorMessages[error.reason]);
+    } else {
+      // Other errors
+    }
+  });
+  ```
+
+## `.onConnection()`
+
+Adds an event listener handler for connection.
+
+- **Typing**
+
+  ```ts
+  type ConnectionHandler = (connectedNode: string) => void;
+  function onConnection(callback: ConnectionHandler): this;
+  ```
+
+- **Example**
+
+  Log connected node to console:
+
+  ```js
+  // wss://clown.adamant.im:36665
+  socket.onConnection(connectedNode => console.log(connectedNode));
+  ```
+
+## `.onConnection()`
+
+Adds an event listener handler for connection.
+
+- **Typing**
+
+  ```ts
+  type ConnectionHandler = (connectedNode: string) => void;
+  function onConnection(callback: ConnectionHandler): this;
+  ```
+
+- **Example**
+
+  Log connected node to console:
+
+  ```js
+  // wss://endless.adamant.im:36665
+  socket.onConnection(connectedNode => console.log(connectedNode));
+  ```
+
+## `.onReconnection()`
+
+Adds an event listener handler for reconnection. Note that node will never change when reconnecting if `options.useFastest` set to `true`.
+
+- **Typing**
+
+  ```ts
+  type ConnectionHandler = (connectedNode: string) => void;
+  function onReconnection(callback: ConnectionHandler): this;
+  ```
+
+- **Example**
+
+  Log new connected node to console:
+
+  ```js
+  // wss://endless.adamant.im:36665
+  socket.onConnection(connectedNode => console.log(connectedNode));
   ```
 
 ## `.off()`

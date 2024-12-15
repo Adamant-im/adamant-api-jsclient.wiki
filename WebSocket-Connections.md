@@ -83,7 +83,7 @@ interface WsOptions {
 }
 ```
 
-For example:
+Example:
 
 ```js
 const ws = new WebSocketClient({admAddress: 'U1234567890', useFastest: true});

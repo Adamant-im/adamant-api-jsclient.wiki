@@ -147,26 +147,6 @@ Adds an event listener handler for connection.
   socket.onConnection(connectedNode => console.log(connectedNode));
   ```
 
-## `.onConnection()`
-
-Adds an event listener handler for connection.
-
-- **Typing**
-
-  ```ts
-  type ConnectionHandler = (connectedNode: string) => void;
-  function onConnection(callback: ConnectionHandler): this;
-  ```
-
-- **Example**
-
-  Log connected node to console:
-
-  ```js
-  // wss://endless.adamant.im:36665
-  socket.onConnection(connectedNode => console.log(connectedNode));
-  ```
-
 ## `.onReconnection()`
 
 Adds an event listener handler for reconnection. Note that node will never change when reconnecting if `options.useFastest` set to `true`.

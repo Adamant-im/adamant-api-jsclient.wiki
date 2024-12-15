@@ -32,21 +32,54 @@ type WsType = 'ws' | 'wss';
 
 interface WsOptions {
   /**
-   * ADM address to subscribe to notifications
+   * ADM address to subscribe to transactions
    */
-  admAddress: AdamantAddress;
+  admAddress?: AdamantAddress;
 
   /**
-   * Websocket type: `'wss'` or `'ws'`. Default is `'ws'`
+   * Multiple ADM addresses to subscribe to transactions
+   */
+  admAddresses?: AdamantAddress[];
+
+  /**
+   * Transaction types to subscribe
+   */
+  types?: number[];
+
+  /**
+   * Message types to subscribe
+   */
+  assetChatTypes?: number[];
+
+  /**
+   * Websocket type: `'wss'` or `'ws'`. `'wss'` is recommended
    */
   wsType?: WsType;
 
   /**
-   * Must connect to node with minimum ping. Not recommended. Default is `false`.
+   * Must connect to node with minimum ping. Not recommended. Default is `false`
    */
   useFastest?: boolean;
 
-  logger?: Logger;
+  /**
+   * Max tries to reconnect to the websocket. Until the connection is established,
+   * transactions will be pulled from the node's REST API
+   *
+   * Default is `3`
+   */
+  maxTries?: number;
+
+  /**
+   * Delay before reconnection in ms
+   *
+   * Default is `5000`
+   */
+  reconnectionDelay?: number;
+
+  /**
+   * Logger for websocket events. Default logger is `console`.
+   */
+  logger?: Logger | null;
 }
 ```
 
